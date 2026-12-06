@@ -1,0 +1,9 @@
+.git
+.git/
+.gitignore
+.assetsignore
+.DS_Store
+build.py
+templates/
+content/
+__pycache__/
