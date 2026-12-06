@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepalese Engineers Association, Japan (NEAJ) — Official Website</title>
+  <link rel="icon" href="assets/neaj-logo.jpg">
+  <style>:root {
+  --navy: #0f2942;
+  --navy-light: #1e3a5f;
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --link: #1d4ed8;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: inline-flex; align-items: center; text-decoration: none !important; flex-shrink: 0; }
+.brand-logo { width: 66px; height: 66px; object-fit: contain; display: block; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--subtle); }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; flex: 1; gap: 14px; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.nav-group { position: relative; }
+.nav-item {
+  color: var(--ink);
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover, .nav-group:hover .nav-item, .nav-group.open .nav-item { background: var(--subtle); color: var(--navy); }
+.nav-item.active { color: var(--navy); font-weight: 600; background: #eef2ff; }
+.caret { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+.nav-group:hover .caret, .nav-group.open .caret { transform: rotate(180deg); color: var(--navy); }
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 250;
+  padding: 6px;
+}
+.nav-group:hover .dropdown, .nav-group.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: background 0.12s, color 0.12s;
+}
+.dropdown a:hover { background: var(--subtle); color: var(--navy); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(185, 28, 28, 0.25);
+  transition: background 0.15s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.container { max-width: 1180px; margin: 28px auto 64px auto; padding: 0 24px; }
+.page-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+h1 { margin: 0 0 20px 0; font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; line-height: 1.25; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.32rem; font-weight: 700; color: var(--navy); letter-spacing: -0.015em; margin: 2.1em 0 0.8em 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin: 1.4em 0 0.5em 0; }
+p { margin: 0 0 1em 0; color: var(--text); }
+ul, ol { margin: 0 0 1.2em 0; padding-left: 1.45em; color: var(--text); }
+li { margin-bottom: 0.45em; }
+main a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; font-weight: 600; }
+main a:hover { color: var(--accent); }
+main a.btn { text-decoration: none !important; }
+hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
+.lead-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.lead-copy h1 { border-bottom: none; padding-bottom: 0; margin-bottom: 10px; font-size: 1.95rem; color: var(--navy); }
+.lead-meta { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; margin-bottom: 16px; }
+.lead-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.featured-panel { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 22px 24px; }
+.featured-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+.featured-panel h2 { font-size: 1.1rem; border: none; padding: 0; margin: 0 0 8px 0; color: var(--ink); }
+.featured-panel p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+.featured-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #ffffff !important; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid var(--navy); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { background: var(--navy-light); border-color: var(--navy-light); }
+.btn-accent { background: var(--accent); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--navy) !important; border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--subtle); border-color: var(--navy); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 16px 0 20px 0; }
+.search-input { flex: 1 1 260px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 14px; font-family: var(--sans); background: var(--surface); color: var(--ink); }
+.search-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1); }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; }
+.pill:hover { background: #e2e8f0; color: var(--ink); }
+.pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.filter-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.ledger { border-top: 1px solid var(--border); }
+.ledger-row { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 8px; border-bottom: 1px solid var(--border); align-items: baseline; transition: background 0.12s; }
+.ledger-row:hover { background: var(--subtle); }
+.ledger-date { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-row.recent .ledger-date { color: var(--navy); }
+.ledger-body { font-size: 14.5px; color: var(--ink); min-width: 0; word-wrap: break-word; }
+.ledger-body div, .ledger-body p { margin: 4px 0; color: var(--text); }
+.ledger-body strong { color: var(--ink); }
+.member-list-cols { column-count: 3; column-gap: 28px; padding-left: 22px; margin: 18px 0; }
+.member-list-cols li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 8px; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 16px 0 24px 0; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { background: var(--subtle); color: var(--navy); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--border-strong); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+.callout { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px 20px; margin: 16px 0 22px 0; font-size: 14.5px; color: var(--text); }
+.note-muted { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 14px; }
+.tag-file { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #eef2f6; color: var(--navy); text-transform: uppercase; }
+.tag-unavail { display: inline-block; font-size: 12px; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
+details.msg-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 12px 0 22px 0; }
+details.msg-box summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 14.5px; outline: none; }
+details.msg-box[open] summary { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13.5px; padding: 28px 24px; }
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-inner a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.footer-inner a:hover { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: var(--navy); text-decoration: underline; }
+@media (max-width: 980px) { .lead-grid { grid-template-columns: 1fr; } .member-list-cols { column-count: 2; } }
+@media (max-width: 880px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .brand-logo { width: 52px; height: 52px; }
+  .nav-toggle { display: inline-flex; }
+  .site-nav { display: none; width: 100%; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; gap: 8px; }
+  .site-nav.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .nav-item { width: 100%; justify-content: space-between; padding: 10px 12px; }
+  .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; border-left: 2px solid var(--border-strong); border-radius: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; display: none; }
+  .nav-group.open .dropdown { display: block; }
+  .nav-cta { width: 100%; margin-top: 4px; }
+  .container { padding: 0 14px; margin: 18px auto 40px auto; }
+  .page-sheet { padding: 24px 18px; }
+  h1 { font-size: 1.48rem; }
+  .ledger-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 4px; }
+}
+@media (max-width: 560px) { .member-list-cols { column-count: 1; } }
+
+
+
+
+
+
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 14px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  margin-bottom: 22px;
+}
+.article-figure {
+  margin: 0 0 24px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--subtle);
+  overflow: hidden;
+}
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.article-figure figcaption {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 24px 0;
+}
+.roster-box {
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--subtle);
+  padding: 16px 18px;
+}
+.roster-box h3 {
+  margin: 0 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+  color: var(--navy);
+}
+.roster-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+.roster-box li { margin-bottom: 6px; }
+.letter-quote {
+  border-left: 3px solid var(--navy);
+  background: var(--subtle);
+  padding: 16px 20px;
+  margin: 18px 0 24px 0;
+  border-radius: 2px;
+}
+.letter-quote p:last-child { margin-bottom: 0; }
+@media (max-width: 820px) {
+  .hero-img-box { aspect-ratio: 16 / 10; max-height: 300px; }
+  .hero-body { padding: 18px; }
+  .hero-title { font-size: 1.38rem; }
+  .roster-grid { grid-template-columns: 1fr; }
+}
+.hero-card {
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 2px;
+  background: var(--surface);
+  margin-bottom: 30px;
+}
+.hero-img-box {
+  width: 100%;
+  background: var(--navy);
+  border-bottom: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+.hero-img-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.hero-body {
+  padding: 22px 26px;
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.hero-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.hero-title {
+  margin: 0 0 10px 0;
+  padding: 0;
+  border: none;
+  font-size: 1.68rem;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.hero-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.hero-title a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.66;
+  color: var(--text);
+}
+.about-spotlight {
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  margin-bottom: 34px;
+  overflow: hidden;
+}
+.about-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: #ffffff;
+}
+.about-header h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.about-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.about-content {
+  padding: 22px 24px;
+}
+.about-content p {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.about-pillar {
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy);
+  border-radius: 2px;
+  padding: 14px 16px;
+}
+.about-pillar strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.about-pillar span {
+  display: block;
+  font-size: 13.2px;
+  line-height: 1.56;
+  color: var(--text);
+}
+.about-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.about-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about-note {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+@media (max-width: 820px) {
+  .hero-body { padding: 18px 16px; }
+  .hero-title { font-size: 1.32rem; }
+  .about-header { padding: 12px 16px; }
+  .about-content { padding: 18px 16px; }
+  .about-header h2 { font-size: 1.2rem; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .about-footer-bar { flex-direction: column; align-items: flex-start; }
+  .about-cta-group { width: 100%; }
+}
+</style>
+
+  <!-- NEAJ Technical SEO Start -->
+  <meta name="description" content="Nepalese Engineers Association, Japan (NEAJ) connects Nepalese engineers, researchers, and students across Japan through symposiums, networking, mentorship, and Japan–Nepal collaboration.">
+  <link rel="canonical" href="https://neajc.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:title" content="Nepalese Engineers Association, Japan (NEAJ) — Official Website">
+  <meta property="og:description" content="Nepalese Engineers Association, Japan (NEAJ) connects Nepalese engineers, researchers, and students across Japan through symposiums, networking, mentorship, and Japan–Nepal collaboration.">
+  <meta property="og:url" content="https://neajc.org/">
+  <meta property="og:image" content="https://neajc.org/media/NEAJ_Handover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nepalese Engineers Association, Japan (NEAJ) — Official Website">
+  <meta name="twitter:description" content="Nepalese Engineers Association, Japan (NEAJ) connects Nepalese engineers, researchers, and students across Japan through symposiums, networking, mentorship, and Japan–Nepal collaboration.">
+  <meta name="twitter:image" content="https://neajc.org/media/NEAJ_Handover.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nepalese Engineers Association, Japan",
+  "alternateName": "NEAJ",
+  "url": "https://neajc.org/",
+  "logo": "https://neajc.org/assets/neaj-logo.jpg",
+  "email": "neaj.office@gmail.com",
+  "sameAs": [
+    "https://www.facebook.com/NEAJ.Japan/"
+  ]
+}
+</script>
+  <!-- NEAJ Technical SEO End -->
+  <meta name="robots" content="index, follow">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" title="Nepalese Engineers Association, Japan (NEAJ)">
+        <img class="brand-logo" src="assets/neaj-logo.jpg" alt="Nepalese Engineers Association, Japan (NEAJ) logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-links">
+          <a href="index.html" class="nav-item active">Home</a><a href="about.html" class="nav-item ">About</a><a href="committee.html" class="nav-item ">Executive Committee</a><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Members & Research <span class="caret">&#9662;</span></a><div class="dropdown"><a href="members.html">Members Directory</a><a href="research.html">Research Database</a></div></div><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Symposiums & Events <span class="caret">&#9662;</span></a><div class="dropdown"><a href="symposiums.html">Annual Symposiums & Webinars</a><a href="nea-day.html">NEA Day Celebrations</a><a href="newsletters.html">Publications & Newsletters</a></div></div><a href="downloads.html" class="nav-item ">Downloads</a><a href="contact.html" class="nav-item ">Contact</a>
+        </div>
+        <a class="nav-cta" href="membership.html">Join NEAJ</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main class="page-sheet">
+      
+    <section class="hero-card" aria-label="Featured Announcement">
+      <div class="hero-img-box">
+        <img src="media/NEAJ_Handover.png" alt="7th Executive Committee handover ceremony of the Nepalese Engineers Association, Japan (NEAJ)">
+      </div>
+      <div class="hero-body">
+        <div class="hero-meta-row">
+          <span class="hero-badge">Announcement</span>
+          <span>25 November 2026</span>
+          <span>&bull;</span>
+          <span>Handover Ceremony: 14 November 2026</span>
+        </div>
+        <h1 class="hero-title"><a href="7th-executive-committee-election.html">7th Executive Committee Elected Following Joint Election Effort</a></h1>
+        <p class="hero-lead">After more than 2.5 years without a sitting executive committee following the term that ran until March 2024, NEAJ has completed its election through the joint efforts of the outgoing executive committee and the Election Committee, marking the handover on 14 November 2026 under President Er. Ujjwal Mishra.</p>
+      </div>
+    </section>
+
+    <section class="about-spotlight" aria-label="About NEAJ">
+      <div class="about-header">
+        <h2>About NEAJ</h2>
+<p>The Nepalese Engineers Association, Japan (NEAJ) began in March 2003 as the Nepal Engineers' Association, Japan Chapter (NEA-JC) and restructured in 2014 as NEAJ. It brings together Nepalese engineers, architects, applied scientists, and researchers based across Japan, including graduate researchers at Japanese universities and engineers working in civil, structural, geotechnical, electrical, electronics, mechanical, and information fields.</p>
+
+<p>For more than twenty years, NEAJ has helped members compare technical practices in Japan and Nepal, share research and workplace experience across disciplines, and support one another in their careers and studies.</p>
+<a class="btn btn-accent" href="membership.html">Join NEAJ</a>
+            <a class="btn btn-secondary" href="committee.html">Executive Committees</a>
+            <a class="btn btn-secondary" href="symposiums.html">Symposiums &amp; Proceedings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Events &amp; Announcements</h2>
+    <div class="toolbar">
+      <div class="pill-group">
+        <button type="button" class="pill active" data-yr-filter="2026">2026~</button>
+        <button type="button" class="pill" data-yr-filter="recent">2021–2023</button>
+        <button type="button" class="pill" data-yr-filter="2018-2020">2018–2020</button>
+        <button type="button" class="pill" data-yr-filter="2014-2016">2014–2016</button>
+        <button type="button" class="pill" data-yr-filter="2010-2013">2010–2013</button>
+        <button type="button" class="pill" data-yr-filter="all">All Years (66)</button>
+      </div>
+      <input type="search" id="tlSearch" class="search-input" aria-label="Search announcements" placeholder="Search events, symposiums, webinars...">
+    </div>
+    <div class="filter-status" id="tlStatus"></div>
+    <div class="ledger">
+      <div class="ledger-row recent" id="ann-2026-11-25" data-bucket="2026">
+        <div class="ledger-date">2026.11.25</div>
+        <div class="ledger-body">
+          <p><a href="7th-executive-committee-election.html"><strong>Formation of the New (7th) Executive Committee of NEAJ</strong></a></p>
+          <p>Following a gap of more than 2.5 years after the previous term ending in March 2024, NEAJ completed its election through the joint efforts of the outgoing executive committee and the Election Committee, marking the handover on 14 November 2026 under President Er. Ujjwal Mishra.</p>
+        </div>
+      </div>
+      <div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2023.08.23</div><div class="ledger-body"><div><strong>Program details and Invitation to 14th NEAJ Symposium  on Current and Future Technologies</strong></div>
+<div>Please click <a href="docs/symposiums/Program-Schedule-14th-Symposium-Final.pdf">here</a> for the detailed program schedule.</div>
+<div>
+
+<div><strong>Program Date/Time:</strong></div>
+<div>26 Aug. (Sat), 2023, 13:00-17:00 JST/ 09:45-13:45 NPT.</div>
+
+<div><strong>Registration Link:</strong></div>
+<div>Kindly register <a href="https://forms.gle/ZEsWKWQE6mLYFQt67">here</a> to participate. The meeting link is available in the program schedule.</div>
+</div>
+
+<div><a href="docs/symposiums/NEAJ-14th-Annual-Symposium-Leaflet-Final.pdf">NEAJ-14th-Annual-Symposium-Leaflet-Final</a></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2023.07.14</div><div class="ledger-body"><div>
+<div><strong>!!CALL FOR ABSTRACTS !!  </strong><strong>!!CALL FOR ABSTRACTS !!  14th NEAJ Symposium  on Current and Future Technologies</strong></div>
+
+<div>
+<div>NEAJ would like to invite “Presentation Abstracts” for the upcoming 14th NEAJ Annual Symposium on Current and Future Technologies scheduled on <strong>August 26, 2023</strong>.</div>
+
+<div><strong>Deadline</strong> for Abstract submission:<strong> August 14, 2023</strong></div>
+<div>Notification of Acceptance: <strong>August 16, 2023</strong></div>
+
+<div><strong>Submission Address</strong>: neaj.office@gmail.com</div>
+
+<div>For reference, kindly refer to the published reports of past “<a href="docs/symposiums/20210320-NEAJ-symposium_20210218.pdf">annual symposium</a>“.</div></div></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2023.07.14</div><div class="ledger-body"><div>
+
+<p> <strong>Report of the 13th NEAJ Symposium on Current and Future Technologies</strong></p>
+</div>
+<div><a href="docs/symposiums/Report-of-13th-NEAJ-Symposium-Final-draft.pdf">Report of 13th NEAJ symposium</a></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2022.02.10</div><div class="ledger-body"><div>
+<div><strong>Program details and Invitation to 13th NEAJ Symposium  on Current and Future Technologies</strong></div>
+
+<div><strong>Please click <a href="docs/symposiums/13th-NEAJ-Symposium-Program.pdf">here</a> for the detail program schedule.</strong></div>
+</div>
+<div>
+
+<div>
+<div><strong>Program Date/Time:</strong></div>
+<div>26 Feb. (Sat), 2022, 13:00-16:30 JST/ 09:45-13:15 NPT.</div>
+
+<div><strong>Registration Link:</strong></div>
+<div>Kindly register <a href="https://forms.gle/EVDjY61TZaXkgAXF6">here</a> to participate. Meeting link is available in the program schedule.</div>
+</div>
+</div>
+<div>
+
+<div><a href="docs/symposiums/NEAJ-13th-Annual-Symposium-Leaflet-.pdf">NEAJ-13th-Annual-Symposium-Leaflet-</a></div></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2022.01.20</div><div class="ledger-body"><div><strong>!!CALL FOR ABSTRACTS !!  </strong><strong>!!CALL FOR ABSTRACTS !!  13th NEAJ Symposium  on Current and Future Technologies</strong></div>
+
+<div>
+<div>NEAJ would like to invite “Presentation Abstracts” for the upcoming 13th NEAJ Annual Symposium on Current and Future Technologies scheduled on <strong>February 26, 2022</strong> (Revised).</div>
+
+<div><strong>Deadline</strong> for Abstract submission: <strong>05 February 2022</strong> *Extended</div>
+
+<div><strong>Submission Address</strong>: neaj.office@gmail.com</div>
+
+<div>For reference, kindly refer to the published reports of past “<a href="docs/symposiums/20210320-NEAJ-symposium_20210218.pdf">annual symposium</a>“.</div>
+</div>
+
+<div><em>Note: The program date and abstract deadlines were revised due to some unforeseen circumstances and the continuing impact of the Omicron variant.</em></div>
+
+
+<div><a href="docs/symposiums/Call-for-Abstract-R04_20220129.pdf">Call for Abstract R04_20220129</a></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2022.01.09</div><div class="ledger-body"><div><strong><strong>Report of the webinar on “Electronics, AI &amp; IT: Sharing Professional Experience and Academic Research Work</strong></strong><strong>“</strong></div>
+
+
+<div><a href="docs/symposiums/Report-of-NEAJ-Webinar-on-Electronic-AI-and-IT.pdf"><strong>Electronics, AI &amp; IT: Sharing Professional Experience and Academic Research Work</strong><strong>“</strong></a></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.11.25</div><div class="ledger-body"><div>
+
+<div><strong>Program Details and Invitation to NEAJ Webinar on “<a href="docs/symposiums/Schedule-for-Electrical-Electronics-and-IT-webinar.pdf">Electronics, AI &amp; IT: Sharing Professional Experience and Academic Research Work</a>“</strong></div>
+
+<div>Program Date/Time:</div>
+<div>27 Nov. (Sat), 2021, 13:30-16:30 JST/ 10:15-13:45 NPT.</div>
+
+<div>Registration Link:</div>
+<div>Kindly register <a href="https://forms.gle/TTNJSkcQxwFsiBUGA"><strong>here</strong> </a>to participate in the webinar. Meeting link is available in the registration form.</div></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.10.31</div><div class="ledger-body"><p><strong>Report of the webinar on “Sharing Geo-technical Academic Research and Professional Experience”</strong></p>
+
+<div>
+<div><a href="docs/symposiums/Report-of-NEAJ-Geotechnical-Webinar_Final-2nd-Oct-2021-1.pdf"><strong>“Sharing Geo-technical Academic Research and Professional Experience”</strong></a></div>
+
+</div>
+<div><strong>{Completed}</strong></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.09.25</div><div class="ledger-body"><div>
+<div><strong>Program Details and Invitation to NEAJ Webinar on <a href="docs/symposiums/NEAJ-Geotechnical-Webinar-2nd-October-Program-Details.pdf">“Sharing Geo-technical Academic Research and Professional Experience”</a></strong></div>
+
+<div>Program Date/Time:</div>
+<div>11:15-12:15 JST/ 08:00-09:00 NPT, 02 Oct(Sat), 2021.</div>
+
+<div>Registration Link:</div>
+<div>Kindly register <strong><a href="https://forms.gle/ze1oTxiBUSMo4QEk6">here</a></strong> to participate in the webinar. Meeting link is available in the registration form.</div></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.08.26</div><div class="ledger-body"><div><strong>Report of the webinar on “Architectural Planning and Design”</strong></div>
+<div><strong>“<a href="docs/symposiums/Report-NEAJ-webinar-31-July-2021.pdf">Architectural Planning and Design: Sharing Professional Experience and Academic Research Work</a>“</strong></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.07.22</div><div class="ledger-body"><div><strong>Program Details and Invitation to NEAJ Webinar on “<a href="docs/symposiums/NEAJ-Webinar-on-31-July.pdf">Architectural Planning and Design: Sharing Professional Experience and Academic Research Work</a>“</strong></div>
+
+<div>Program Date/Time:</div>
+<div>13:30-16:00 JST/ 10:15-12:45 NPT, 31 July (Sat), 2021.</div>
+
+<div>Registration Link:</div>
+<div>Kindly register <strong><a href="https://forms.gle/6DsqswKGpjYPLKcK6">here</a></strong> to participate in the webinar.</div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.04.01</div><div class="ledger-body"><div><strong>Newly Elected <span>FIFTH Executive Committee</span> <span class="tag-unavail">Unavailable</span> assumed Office</strong></div></div></div><div class="ledger-row recent" data-bucket="recent"><div class="ledger-date">2021.01.17</div><div class="ledger-body"><div>
+<p><strong>Summary of Structural Analysis and Design: Sharing Professional Experience and Academic Research Work <a href="docs/symposiums/NEAJ-Webinar-on-17-Jan.pdf">(Download)</a></strong></p></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2020.12.12</div><div class="ledger-body"><p><strong>Report on 12th NEAJ Symposium on “Current and Future Technologies” <a href="docs/symposiums/20210320-NEAJ-symposium_20210218.pdf">(Download)</a></strong></p></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2020.11.02</div><div class="ledger-body"><div><strong><a href="archive/posts/p-1660.html" target="_blank" rel="noopener noreferrer">12th NEAJ Symposium  on Current and Future Technologies </a><a href="archive/posts/p-1660.html" target="_blank" rel="noopener noreferrer">(Call for abstracts )</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2020.09.03</div><div class="ledger-body"><div><strong>A report on “Post-Disaster Heritage Reconstruction and Resilient Society” <a href="docs/symposiums/NEAJ-report-Post-Disaster-Heritage-Reconstruction-and-Resilient-Society.pdf">(Download)</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.11.2</div><div class="ledger-body"><div><strong>Seminar: Heritage Reconstruction and Resilient Society in Nepal <span>(Details)</span> <span class="tag-unavail">Unavailable</span></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.09.26</div><div class="ledger-body"><div><strong>Membership Update <a href="membership.html">(Application Form)</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.08.12</div><div class="ledger-body"><div><strong>Newly elected executive committee;</strong> <a href="committee.html"><strong>The Fourth Executive Committee of NEAJ</strong></a></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.08.06</div><div class="ledger-body"><div><strong><a href="archive/posts/p-1563.html" target="_blank" rel="noopener noreferrer">Handover ceremony for NEAJ executive committee</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.07.6</div><div class="ledger-body"><a href="archive/posts/p-1490.html">11th NEAJ Symposium  on Current and Future Technologies(Program Schedule)</a></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2019.06.6</div><div class="ledger-body"><div><strong><a href="archive/posts/p-1477.html" target="_blank" rel="noopener noreferrer">11th NEAJ Symposium  on Current and Future Technologies </a><a href="archive/posts/p-1477.html" target="_blank" rel="noopener noreferrer">(Call for abstracts )</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2018.08.11</div><div class="ledger-body"><div> <a href="archive/posts/p-1420.html"><strong>Nepal-Japan Dialogue Series</strong></a></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2018.07.20</div><div class="ledger-body"><div><strong><strong><a href="archive/posts/p-1218.html" target="_blank" rel="noopener noreferrer">NEAJ Symposium (Proceedings)</a></strong></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2018.07.17</div><div class="ledger-body"><div><strong><a href="archive/posts/p-1218.html">NEAJ Symposium  (Final Program)</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2018.06.14</div><div class="ledger-body"><div><strong><a href="archive/posts/p-1201.html" target="_blank" rel="noopener noreferrer">NEAJ Symposium  on Current and Future Technologies </a></strong><strong><a href="archive/posts/p-1201.html" target="_blank" rel="noopener noreferrer">(Call for abstracts )</a></strong></div></div></div><div class="ledger-row" data-bucket="2018-2020"><div class="ledger-date">2018.03.06</div><div class="ledger-body"><div><strong>Membership Update Campaign<a href="archive/posts/p-1210.html" target="_blank" rel="noopener noreferrer">(Update Membership)</a></strong></div></div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2016.06.16</div><div class="ledger-body"><div><strong><strong><a href="https://www.dropbox.com/s/z2qku7kgldgbabj/Proceeding%20of%20The%20NEAJ-SEMINAR%20Symposium%202016%20on%20%20Technologies%20and%20Development%20Policies%20%28Latest%29.pdf?dl=0" target="_blank" rel="noopener noreferrer">NEAJ/NESAJ Symposium: Proceedings</a></strong></strong></div></div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2016.06.15</div><div class="ledger-body"><a href="archive/posts/p-1178.html">NEAJ/NESAJ Symposium: Program Details</a></div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2016.05.10</div><div class="ledger-body"><a href="archive/posts/p-1174.html">NEAJ/NESAJ </a>symposium Call for Paper</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2015.02.08</div><div class="ledger-body">Proceedings of 8th NEAJ Symposium on Current and Future Technologies (<a href="docs/symposiums/8th-NEAJ-Symposium-Proceedings.pdf" target="_blank" rel="noopener noreferrer">Click Here</a>)</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2015.01.22</div><div class="ledger-body">Final Program of Eighth NEAJ Symposium on Current and Future Technologies (<a href="docs/symposiums/Final-Progam_NEAJ-symposium-2015.pdf" target="_blank" rel="noopener noreferrer">Click Here</a>)</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2015.01.15</div><div class="ledger-body">NEAJ Newsletter, Volume 1, Issue 1 (<a href="docs/newsletters/NEAJ_newsletter-vol11.pdf" target="_blank" rel="noopener noreferrer">Click Here</a>)</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2014.11.21</div><div class="ledger-body">Call for Research grant to assist the Masters level thesis: Extended!  Deadline is January 9, 2015 (<a title="Call for Research grant" href="archive/posts/p-1077.html" target="_blank" rel="noopener noreferrer">For Detail Click Here</a>)</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2014.11.29</div><div class="ledger-body">Call for paper for “Eighth NEAJ Symposium on Current and Future Technologies”: Extended!  Deadline is January 5, 2015(<a href="archive/posts/p-1083.html" target="_blank" rel="noopener noreferrer">For more detail click here</a>)</div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2014.06.19</div><div class="ledger-body"><div><strong><strong> <a href="docs/constitutions/NEAJ_Constitution_2014.pdf">NEAJ Constitution (2014)</a> has been uploaded.</strong></strong></div></div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2014.03.08</div><div class="ledger-body">Final Program Seventh NEA-JC symposium on Current and Future Technologies<a href="docs/symposiums/7th-symposium/program.pdf">(Click here)</a></div></div><div class="ledger-row" data-bucket="2014-2016"><div class="ledger-date">2014.03.08</div><div class="ledger-body">Proceedings of Seventh NEA-JC Symposium on Current and Future Technologies (<strong><a href="docs/symposiums/7th-symposium/proceedings_7thneajcsympo.pdf">Click Here</a>)</strong></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.10.24</div><div class="ledger-body">Information on a talk program on “Earthquake risk management in Nepal – Achievements and Challenges”<a title="Talk Program" href="docs/events/talk-program-2013/talkprogram.pdf">(Click here)</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.07.16</div><div class="ledger-body">NEA-JC has celebrated Engineers’ Day in Japan<a href="archive/posts/p-975.html" target="_blank" rel="noopener noreferrer"> (Media Coverage</a><a href="archive/posts/p-975.html" target="_blank" rel="noopener noreferrer">)</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.07.08</div><div class="ledger-body">Information regarding NEA day 2013<a href="docs/events/nea-day-2013/neaday.pdf" target="_blank" rel="noopener noreferrer"> (pdf</a><a href="docs/events/nea-day-2013/neaday.pdf" target="_blank" rel="noopener noreferrer">)</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.05.30</div><div class="ledger-body">NEA-JC Research Digest 2013 Published <a href="docs/newsletters/NEA_JC_newsletter_April_2013.pdf" target="_blank" rel="noopener noreferrer">(</a><a href="docs/research-digests/Research_Digest_April_2013.pdf" target="_blank" rel="noopener noreferrer">pdf </a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.05.30</div><div class="ledger-body">NEA-JC Newsletter Published (<a href="docs/newsletters/NEA_JC_newsletter_April_2013.pdf" target="_blank" rel="noopener noreferrer">Year6, Issue 2, April 2013</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2013.05.01</div><div class="ledger-body">Newly Elected <a href="committee.html">Eighth Executive Committee</a> assumed Office</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.12.07</div><div class="ledger-body">Call for the sixth symposium on current and future technologies <strong>; </strong><a href="docs/symposiums/6th-symposium-2012/NEA-JC%20Symposium%202012%20Program.pdf">NEA-JC Symposium 2012 Program</a>;Report; Photos (<a href="symposiums.html" target="_blank" rel="noopener noreferrer">Please click here for more details</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.08.18</div><div class="ledger-body"><a href="archive/posts/p-875.html" target="_blank" rel="noopener noreferrer">Call for research papers for the NEA-JC Newsletter</a> (Vol. 6, Issue 1)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.07.21</div><div class="ledger-body">Celebration of NEA day 2012: Photos: TOKYO and KYOTO; <a href="archive/posts/p-869.html" target="_blank" rel="noopener noreferrer">News</a>; Report: <a href="docs/events/nea-day-2012/NEA%20Day%202012%20REPORT%20TOKYO.pdf" target="_blank" rel="noopener noreferrer">TOKYO</a> and <a href="docs/events/nea-day-2012/NEA%20DAY%202012%20REPORT%20KYOTO.pdf" target="_blank" rel="noopener noreferrer">KYOTO</a> (<a href="nea-day.html" target="_blank" rel="noopener noreferrer">Please click here for more details</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.07.17</div><div class="ledger-body">NEA day 2012: Announcement and Call for Papers; Program outline:<a href="docs/events/nea-day-2012/NEA_Day_2012_Tokyo.pdf" target="_blank" rel="noopener noreferrer">TOKYO </a>and<a href="docs/events/nea-day-2012/NEA_Day_2012_Kyoto.pdf" target="_blank" rel="noopener noreferrer"> KYOTO</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.05.13</div><div class="ledger-body">Er. Hari Pahari represent NEA-JC  in INCJ program on 13 May</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.05.01</div><div class="ledger-body">NEA-JC 7th excom assumed its office</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.04.26</div><div class="ledger-body">New NEA-JC 7th excom elected ( <a title="NEA-JC 7th excom elected " href="archive/posts/p-754.html" target="_blank" rel="noopener noreferrer">News)</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.04.23</div><div class="ledger-body"><a title="NEA-JC 7th excom elected " href="archive/posts/p-754.html" target="_blank" rel="noopener noreferrer">NEA-JC Election for the Executive Committee</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.04.22</div><div class="ledger-body"><a title="NEA-JC 7th excom elected " href="archive/posts/p-754.html" target="_blank" rel="noopener noreferrer"></a><a title="NEA-JC 6th excom GA minute " href="archive/posts/p-744.html" target="_blank" rel="noopener noreferrer">Minutes of NEA-JC General Assembly (GA) 20-22 Apr, 2012</a>, <a href="archive/posts/p-744.html" target="_blank" rel="noopener noreferrer">News</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.04.19</div><div class="ledger-body">NEA-JC Research Digest 2012 Published (<a title="Research Digest Year 5" href="docs/research-digests/Research%20Digest%20Year%205.pdf" target="_blank" rel="noopener noreferrer">pdf</a> )</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2012.04.19</div><div class="ledger-body">NEA-JC Newsletter Published (<a title="NEA-JC-Newsletter Year 5 Issue 2" href="docs/newsletters/NEA-JC-Newsletter5(2).pdf" target="_blank" rel="noopener noreferrer">Year 5, Issue 2, April 2012</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2011.11.20</div><div class="ledger-body">Workshop on “Current and Future Technologies”
+
+<a title="NEAJC_Program_FINAL2011" href="docs/symposiums/workshop-2011/NEAJC_Program_FINAL2011.pdf" target="_blank" rel="noopener noreferrer">Program outline</a>; <a href="nea-day.html" target="_blank" rel="noopener noreferrer">Photos</a>: ; <a href="archive/posts/p-627.html" target="_blank" rel="noopener noreferrer">News</a> ; <a href="docs/symposiums/workshop-2011/The%20Fifth%20NEA-JC%20Annual%20Workshop%20on%20Current%20and%20Future%20Technologies%20summary%20of%20proceedings.pdf" target="_blank" rel="noopener noreferrer">Report</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2011.05.17</div><div class="ledger-body">NEA-JC Newsletter Published (<a title="NEA-JCNewsletter year5 Issue1" href="docs/newsletters/NEANewsletter%20year5%20Issue1.pdf" target="_blank" rel="noopener noreferrer">Year 5, Issue 1, May 2011</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2011.07.17</div><div class="ledger-body">Celebration of NEA day 2011 <a title="NEA day 2011 invitation" href="docs/events/nea-day-2011/NEA%20day%202011%20invitation.pdf" target="_blank" rel="noopener noreferrer">Invitation</a>; Program outline:<a title="NEA DAY PROGRAM 2011, Tokyo" href="docs/events/nea-day-2011/NEA%20DAY%202011%20Tokyo/NEA-Day%202011%20Tokyo.pdf" target="_blank" rel="noopener noreferrer">TOKYO</a> and <a title="NEA DAY PROGRAM 2011, KYOTO" href="docs/events/nea-day-2011/NEA%20DAY%202011%20KYOTO/NEA-Day%202011%20Kyoto.pdf" target="_blank" rel="noopener noreferrer">KYOTO</a>; Photos: <a href="nea-day.html" target="_blank" rel="noopener noreferrer">TOKYO and KYOTO</a>; <a href="docs/events/nea-day-2011/NEA%20day%202011%20News.pdf" target="_blank" rel="noopener noreferrer">News</a> ; <a title="NEA DAY 2011 Report" href="docs/events/nea-day-2011/NEA.Day%202011%20Report.pdf" target="_blank" rel="noopener noreferrer">Report</a></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2011.05.12</div><div class="ledger-body">NEA-JC Newsletter Published (<a href="docs/newsletters/NEAJCNewsletterYear4Issue2.pdf">Year 4, Issue 2, May 2011</a>)</div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.12.12</div><div class="ledger-body"><div>NEA-JC Newsletter Published (<a href="docs/newsletters/NEAJC_Newsletter_Yr4-Issue1-Dec2010.pdf">Year 4, Issue 1, December 2010</a>)</div></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.11.21</div><div class="ledger-body"><div>Workshop on “<a href="archive/posts/p-198.html">Current and Future Technologies</a>“</div></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.07.18</div><div class="ledger-body"><div>Celebration of NEA day in Kyoto</div></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.04.20 – 29</div><div class="ledger-body"><div>NEA-JC Election for the Executive Committee</div></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.04.29</div><div class="ledger-body"><div>NEA-JC Newsletter and Research Database, April 2010 published.</div>
+<div>Click “<a href="newsletters.html" target="_blank" rel="noopener noreferrer">Newsletters</a>”  and “<a href="research.html" target="_blank" rel="noopener noreferrer">Research Databases</a>” on your left to read them.</div></div></div><div class="ledger-row" data-bucket="2010-2013"><div class="ledger-date">2010.04.30</div><div class="ledger-body"><div><a href="docs/constitutions/NEA-JC_Constitution-first-revision2010.pdf" target="_blank" rel="noopener noreferrer">NEA-JC Constitution (First Revision 2010) </a>has been uploaded.</div></div></div>
+    </div>
+    
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--navy);">Nepalese Engineers Association, Japan (NEAJ)</strong><br>
+        Japan Secretariat &bull; <a href="mailto:neaj.office@gmail.com">neaj.office@gmail.com</a> &bull; <a href="https://www.facebook.com/neajapan/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="committee.html">Committees</a>
+        <a href="symposiums.html">Symposiums</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function() {
+      var isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.querySelector('span').textContent = isOpen ? 'Close' : 'Menu';
+    });
+  }
+  document.querySelectorAll('.nav-group > .nav-item').forEach(function(trigger) {
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      var parent = trigger.parentElement;
+      var wasOpen = parent.classList.contains('open');
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+      if (!wasOpen) { parent.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-group')) {
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+    }
+  });
+  var pills = document.querySelectorAll('[data-yr-filter]');
+  var tlSearch = document.getElementById('tlSearch');
+  var tlItems = document.querySelectorAll('.ledger-row');
+  var tlStatus = document.getElementById('tlStatus');
+  var activeBucket = '2026';
+  function applyTlFilter() {
+    var q = tlSearch ? tlSearch.value.trim().toLowerCase() : '';
+    var shown = 0;
+    tlItems.forEach(function(el) {
+      var bucket = el.getAttribute('data-bucket') || '';
+      var text = el.textContent.toLowerCase();
+      var matchBucket = (activeBucket === 'all') || (bucket === activeBucket) || (q.length > 0 && (activeBucket === '2026' || activeBucket === 'recent'));
+      var matchText = !q || text.indexOf(q) !== -1;
+      var vis = (matchBucket && matchText);
+      el.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    if (tlStatus) tlStatus.textContent = 'Showing ' + shown + ' of ' + tlItems.length + ' announcements';
+  }
+  if (pills.length) {
+    pills.forEach(function(p) {
+      p.addEventListener('click', function() {
+        pills.forEach(function(x) { x.classList.remove('active'); });
+        p.classList.add('active');
+        activeBucket = p.getAttribute('data-yr-filter');
+        applyTlFilter();
+      });
+    });
+    applyTlFilter();
+  }
+  if (tlSearch) tlSearch.addEventListener('input', applyTlFilter);
+  var pageSearch = document.getElementById('pageSearch');
+  var searchStatus = document.getElementById('searchStatus');
+  if (pageSearch) {
+    var searchable = document.querySelectorAll('.searchable-item');
+    pageSearch.addEventListener('input', function() {
+      var q = pageSearch.value.trim().toLowerCase();
+      var shown = 0;
+      searchable.forEach(function(el) {
+        var vis = (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+        el.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      if (searchStatus) searchStatus.textContent = q ? ('Showing ' + shown + ' matching record(s)') : '';
+    });
+  }
+});
+</script>
+</body>
+</html>

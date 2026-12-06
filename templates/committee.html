@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Committee — Nepalese Engineers Association, Japan (NEAJ)</title>
+  <link rel="icon" href="assets/neaj-logo.jpg">
+  <style>:root {
+  --navy: #0f2942;
+  --navy-light: #1e3a5f;
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --link: #1d4ed8;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: inline-flex; align-items: center; text-decoration: none !important; flex-shrink: 0; }
+.brand-logo { width: 66px; height: 66px; object-fit: contain; display: block; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--subtle); }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; flex: 1; gap: 14px; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.nav-group { position: relative; }
+.nav-item {
+  color: var(--ink);
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover, .nav-group:hover .nav-item, .nav-group.open .nav-item { background: var(--subtle); color: var(--navy); }
+.nav-item.active { color: var(--navy); font-weight: 600; background: #eef2ff; }
+.caret { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+.nav-group:hover .caret, .nav-group.open .caret { transform: rotate(180deg); color: var(--navy); }
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 250;
+  padding: 6px;
+}
+.nav-group:hover .dropdown, .nav-group.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: background 0.12s, color 0.12s;
+}
+.dropdown a:hover { background: var(--subtle); color: var(--navy); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(185, 28, 28, 0.25);
+  transition: background 0.15s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.container { max-width: 1180px; margin: 28px auto 64px auto; padding: 0 24px; }
+.page-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+h1 { margin: 0 0 20px 0; font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; line-height: 1.25; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.32rem; font-weight: 700; color: var(--navy); letter-spacing: -0.015em; margin: 2.1em 0 0.8em 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin: 1.4em 0 0.5em 0; }
+p { margin: 0 0 1em 0; color: var(--text); }
+ul, ol { margin: 0 0 1.2em 0; padding-left: 1.45em; color: var(--text); }
+li { margin-bottom: 0.45em; }
+main a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; font-weight: 600; }
+main a:hover { color: var(--accent); }
+main a.btn { text-decoration: none !important; }
+hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
+.lead-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.lead-copy h1 { border-bottom: none; padding-bottom: 0; margin-bottom: 10px; font-size: 1.95rem; color: var(--navy); }
+.lead-meta { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; margin-bottom: 16px; }
+.lead-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.featured-panel { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 22px 24px; }
+.featured-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+.featured-panel h2 { font-size: 1.1rem; border: none; padding: 0; margin: 0 0 8px 0; color: var(--ink); }
+.featured-panel p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+.featured-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #ffffff !important; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid var(--navy); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { background: var(--navy-light); border-color: var(--navy-light); }
+.btn-accent { background: var(--accent); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--navy) !important; border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--subtle); border-color: var(--navy); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 16px 0 20px 0; }
+.search-input { flex: 1 1 260px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 14px; font-family: var(--sans); background: var(--surface); color: var(--ink); }
+.search-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1); }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; }
+.pill:hover { background: #e2e8f0; color: var(--ink); }
+.pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.filter-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.ledger { border-top: 1px solid var(--border); }
+.ledger-row { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 8px; border-bottom: 1px solid var(--border); align-items: baseline; transition: background 0.12s; }
+.ledger-row:hover { background: var(--subtle); }
+.ledger-date { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-row.recent .ledger-date { color: var(--navy); }
+.ledger-body { font-size: 14.5px; color: var(--ink); min-width: 0; word-wrap: break-word; }
+.ledger-body div, .ledger-body p { margin: 4px 0; color: var(--text); }
+.ledger-body strong { color: var(--ink); }
+.member-list-cols { column-count: 3; column-gap: 28px; padding-left: 22px; margin: 18px 0; }
+.member-list-cols li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 8px; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 16px 0 24px 0; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { background: var(--subtle); color: var(--navy); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--border-strong); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+.callout { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px 20px; margin: 16px 0 22px 0; font-size: 14.5px; color: var(--text); }
+.note-muted { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 14px; }
+.tag-file { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #eef2f6; color: var(--navy); text-transform: uppercase; }
+.tag-unavail { display: inline-block; font-size: 12px; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
+details.msg-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 12px 0 22px 0; }
+details.msg-box summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 14.5px; outline: none; }
+details.msg-box[open] summary { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13.5px; padding: 28px 24px; }
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-inner a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.footer-inner a:hover { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: var(--navy); text-decoration: underline; }
+@media (max-width: 980px) { .lead-grid { grid-template-columns: 1fr; } .member-list-cols { column-count: 2; } }
+@media (max-width: 880px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .brand-logo { width: 52px; height: 52px; }
+  .nav-toggle { display: inline-flex; }
+  .site-nav { display: none; width: 100%; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; gap: 8px; }
+  .site-nav.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .nav-item { width: 100%; justify-content: space-between; padding: 10px 12px; }
+  .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; border-left: 2px solid var(--border-strong); border-radius: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; display: none; }
+  .nav-group.open .dropdown { display: block; }
+  .nav-cta { width: 100%; margin-top: 4px; }
+  .container { padding: 0 14px; margin: 18px auto 40px auto; }
+  .page-sheet { padding: 24px 18px; }
+  h1 { font-size: 1.48rem; }
+  .ledger-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 4px; }
+}
+@media (max-width: 560px) { .member-list-cols { column-count: 1; } }
+
+.excom-current-card {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 28px;
+  margin: 20px 0 30px 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.excom-current-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.excom-current-header h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.015em;
+}
+.excom-term-badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--subtle);
+  border: 1px solid var(--border-strong);
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.excom-intro-copy p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--text);
+}
+.excom-intro-copy p:last-child {
+  margin-bottom: 0;
+}
+.member-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.member-tile {
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.member-tile:hover,
+.member-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+  box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+  outline: none;
+}
+.member-photo-stage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 250px;
+  padding: 14px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.member-photo-stage img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  display: block;
+}
+.member-tile-body {
+  padding: 18px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.member-tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.member-role {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.member-name {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.member-affil {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.member-affil a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.linkedin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #0a66c2;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  flex-shrink: 0;
+}
+.linkedin-btn:hover {
+  background: #084e96;
+}
+.member-edu {
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--text);
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+.member-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.member-tile-hint {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.prev-excom-details {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 24px 0 12px 0;
+  overflow: hidden;
+}
+.prev-excom-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--subtle);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+  user-select: none;
+}
+.prev-excom-summary::-webkit-details-marker {
+  display: none;
+}
+.prev-excom-summary:hover {
+  background: #eef2f6;
+}
+.accordion-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  color: var(--navy);
+}
+.prev-excom-details[open] .accordion-arrow {
+  transform: rotate(180deg);
+}
+.prev-excom-body {
+  padding: 18px 22px;
+  border-top: 1px solid var(--border);
+}
+#memberModalBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(2px);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#memberModalBackdrop.is-open {
+  display: flex;
+}
+.excom-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 24px 26px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+}
+.excom-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.excom-modal-photo {
+  width: 100%;
+  max-height: 200px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.excom-modal-photo img {
+  max-width: 100%;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  display: block;
+}
+.excom-modal-bio p {
+  margin: 0 0 12px 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text);
+}
+.excom-modal-bio p:last-child {
+  margin-bottom: 0;
+}
+.excom-photo-box {
+  margin: 14px 0 18px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.excom-photo-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+}
+.excom-photo-box figcaption {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--subtle);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 820px) {
+  .excom-current-card { padding: 18px 16px; }
+  .member-tiles-grid { grid-template-columns: 1fr; }
+  .member-photo-stage { max-height: 220px; }
+  .excom-modal-dialog { padding: 18px; }
+}
+.excom-priorities-box {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy);
+  border-radius: 6px;
+}
+.excom-priorities-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.excom-priorities-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.excom-priorities-list li {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--text);
+}
+</style>
+
+  <!-- NEAJ Technical SEO Start -->
+  <meta name="description" content="Meet the 7th Executive Committee of the Nepalese Engineers Association, Japan (NEAJ), elected in 2026 with handover on 14 November 2026, along with past committees.">
+  <link rel="canonical" href="https://neajc.org/committee.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:title" content="Executive Committee — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:description" content="Meet the 7th Executive Committee of the Nepalese Engineers Association, Japan (NEAJ), elected in 2026 with handover on 14 November 2026, along with past committees.">
+  <meta property="og:url" content="https://neajc.org/committee.html">
+  <meta property="og:image" content="https://neajc.org/media/NEAJ_Handover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Executive Committee — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta name="twitter:description" content="Meet the 7th Executive Committee of the Nepalese Engineers Association, Japan (NEAJ), elected in 2026 with handover on 14 November 2026, along with past committees.">
+  <meta name="twitter:image" content="https://neajc.org/media/NEAJ_Handover.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nepalese Engineers Association, Japan",
+  "alternateName": "NEAJ",
+  "url": "https://neajc.org/",
+  "logo": "https://neajc.org/assets/neaj-logo.jpg",
+  "email": "neaj.office@gmail.com",
+  "sameAs": [
+    "https://www.facebook.com/NEAJ.Japan/"
+  ]
+}
+</script>
+  <!-- NEAJ Technical SEO End -->
+  <meta name="robots" content="index, follow">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" title="Nepalese Engineers Association, Japan (NEAJ)">
+        <img class="brand-logo" src="assets/neaj-logo.jpg" alt="Nepalese Engineers Association, Japan (NEAJ) logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-links">
+          <a href="index.html" class="nav-item ">Home</a><a href="about.html" class="nav-item ">About</a><a href="committee.html" class="nav-item active">Executive Committee</a><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Members & Research <span class="caret">&#9662;</span></a><div class="dropdown"><a href="members.html">Members Directory</a><a href="research.html">Research Database</a></div></div><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Symposiums & Events <span class="caret">&#9662;</span></a><div class="dropdown"><a href="symposiums.html">Annual Symposiums & Webinars</a><a href="nea-day.html">NEA Day Celebrations</a><a href="newsletters.html">Publications & Newsletters</a></div></div><a href="downloads.html" class="nav-item ">Downloads</a><a href="contact.html" class="nav-item ">Contact</a>
+        </div>
+        <a class="nav-cta" href="membership.html">Join NEAJ</a>
+      </nav>
+    </div>
+  </header>
+<div class="container">
+  <main class="page-sheet">
+    <h1>Executive Committee</h1>
+    <section class="excom-current-card" aria-label="Seventh Executive Committee of NEAJ">
+      <div class="excom-current-header">
+        <h2>Seventh Executive Committee of NEAJ</h2>
+        <span class="excom-term-badge">Elected 2026 &bull; Handover 14 Nov 2026</span>
+      </div>
+      <div class="excom-intro-copy">
+        <p>After more than 2.5 years without a sitting executive committee following the term that ended in March 2024, NEAJ has formed its 7th Executive Committee to bring the association back into active service across Japan. The election was carried out through the joint efforts of the outgoing executive committee and a newly formed Election Committee (chaired by Dr. Lata Shakya with members Dr. Achyut Sapkota and Dr. Priza Kayestha Gurung), culminating in the handover ceremony on 14 November 2026.</p>
+        <p>The incoming team brings together engineers, builders, and leaders across construction, building systems, data center operations, and software platforms in Japan, focusing on practical networking meetups, student and early-career mentorship, technical knowledge exchange, and stronger ties between Japan and Nepal. Read the <a href="7th-executive-committee-election.html">full election and handover report</a>.</p>
+      
+        <div class="excom-priorities-box">
+          <h3>Key Priorities Ahead</h3>
+          <ul class="excom-priorities-list">
+            <li><strong>Community Reconnection &amp; Networking:</strong> Hosting regional and topic-focused meetups to bring together Nepalese engineers, researchers, architects, and students across Japan.</li>
+            <li><strong>Mentorship for Students &amp; Early-Career Engineers:</strong> Creating structured guidance and peer exchange between experienced professionals and emerging engineers.</li>
+            <li><strong>Cross-Disciplinary Knowledge Sharing:</strong> Organizing technical talks, workshops, and symposiums across engineering and applied science fields.</li>
+            <li><strong>Engagement with Japanese Engineering Circles:</strong> Strengthening professional ties and collaborative exchange within Japan's engineering ecosystem, while supporting sustainable development initiatives connected with Nepal.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="member-tiles-grid">
+<article class="member-tile" tabindex="0" role="button" aria-label="View full profile for Ujjwal Mishra" data-member-id="member-ujjwal"><div class="member-photo-stage"><img src="media/Ujjwal.jpg" alt="Portrait of Ujjwal Mishra, President of the Nepalese Engineers Association, Japan (NEAJ)"></div><div class="member-tile-body"><div class="member-tile-head"><div><div class="member-role">President</div><h3 class="member-name">Ujjwal Mishra</h3><div class="member-affil"><a href="https://nihoncode.com/" target="_blank" rel="noopener">Nihon Code Inc.</a> &bull; <a href="https://www.japaneseresume.com/" target="_blank" rel="noopener">JapaneseResume.com</a></div></div><a class="linkedin-btn" href="https://www.linkedin.com/in/ujmishra/" target="_blank" rel="noopener" title="Ujjwal Mishra on LinkedIn" aria-label="Ujjwal Mishra on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a></div><div class="member-edu"><strong>Education:</strong> B.E. in Mechanical and Intelligent Systems Engineering, Tokyo Institute of Technology (2014–2018).</div><p class="member-summary">Founder and CEO of Nihon Code Inc. and creator of JapaneseResume.com in Tokyo, bringing a Tokyo Institute of Technology engineering background and prior COO leadership at Tokyo Techies.</p><div class="member-tile-hint">See full profile &rarr;</div></div></article>
+        <article class="member-tile" tabindex="0" role="button" aria-label="View full profile for Binod Kumar Shrestha" data-member-id="member-binod"><div class="member-photo-stage"><img src="media/Binod.jpg" alt="Portrait of Binod Kumar Shrestha, General Secretary of NEAJ"></div><div class="member-tile-body"><div class="member-tile-head"><div><div class="member-role">General Secretary</div><h3 class="member-name">Binod Kumar Shrestha</h3><div class="member-affil"><a href="https://www.penta-ocean.co.jp/english/" target="_blank" rel="noopener">Penta-Ocean Construction Co., Ltd.</a></div></div><a class="linkedin-btn" href="https://www.linkedin.com/in/binod-kumar-shrestha-26a29aaa/" target="_blank" rel="noopener" title="Binod Kumar Shrestha on LinkedIn" aria-label="Binod Kumar Shrestha on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a></div><div class="member-edu"><strong>Education:</strong> Ph.D. (2018–2022) and M.Eng. (2016–2018) in Structural Dynamics and Earthquake Engineering, Tokyo Institute of Technology; B.E. in Civil Engineering, Institute of Engineering, Nepal (2011–2015).</div><p class="member-summary">Chief Structural Engineer at Penta-Ocean Construction Co., Ltd. in Tokyo, holding a Ph.D. in Structural Dynamics and Earthquake Engineering from Tokyo Institute of Technology.</p><div class="member-tile-hint">See full profile &rarr;</div></div></article>
+        <article class="member-tile" tabindex="0" role="button" aria-label="View full profile for Nikesh Maharjan" data-member-id="member-nikesh"><div class="member-photo-stage"><img src="media/Nikesh.jpg" alt="Portrait of Nikesh Maharjan, Treasurer of NEAJ"></div><div class="member-tile-body"><div class="member-tile-head"><div><div class="member-role">Treasurer</div><h3 class="member-name">Nikesh Maharjan</h3><div class="member-affil"><a href="https://www.commonwealth.co.jp/" target="_blank" rel="noopener">Commonwealth Engineers Co., Ltd.</a></div></div><a class="linkedin-btn" href="https://www.linkedin.com/in/nikesh-maharjan-3b728b78/" target="_blank" rel="noopener" title="Nikesh Maharjan on LinkedIn" aria-label="Nikesh Maharjan on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a></div><div class="member-edu"><strong>Education:</strong> Master&#x27;s in Civil and Environmental Engineering (Structural Mechanics and Dynamics), Saitama University (2017–2019); B.E. in Civil Engineering, Kathmandu Engineering College (2008–2011).</div><p class="member-summary">Chief Engineer at Commonwealth Engineers Co., Ltd. in Yokohama, with a Master&#x27;s in Civil and Environmental Engineering from Saitama University and international structural engineering experience.</p><div class="member-tile-hint">See full profile &rarr;</div></div></article>
+        <article class="member-tile" tabindex="0" role="button" aria-label="View full profile for Kalpana Rajbanshi" data-member-id="member-kalpana"><div class="member-photo-stage"><img src="media/Kalpana.jpg" alt="Portrait of Kalpana Rajbanshi, Executive Committee Member of NEAJ"></div><div class="member-tile-body"><div class="member-tile-head"><div><div class="member-role">Executive Committee Member</div><h3 class="member-name">Kalpana Rajbanshi</h3><div class="member-affil"><a href="https://www.tte-net.com/en/" target="_blank" rel="noopener">Takasago Thermal Engineering Co., Ltd.</a></div></div><a class="linkedin-btn" href="https://www.linkedin.com/in/kalpana-rajbanshi-622ab2250/" target="_blank" rel="noopener" title="Kalpana Rajbanshi on LinkedIn" aria-label="Kalpana Rajbanshi on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a></div><div class="member-edu"><strong>Education:</strong> B.E. in Mechanical Engineering, Tribhuvan University, IOE, Purwanchal Campus (2013–2017).</div><p class="member-summary">Mechanical Engineer at Takasago Thermal Engineering Co., Ltd. in Tokyo, specializing in building equipment and HVAC design with a B.E. from Tribhuvan University (IOE, Purwanchal Campus).</p><div class="member-tile-hint">See full profile &rarr;</div></div></article>
+        <article class="member-tile" tabindex="0" role="button" aria-label="View full profile for Arun Yadav" data-member-id="member-arun"><div class="member-photo-stage"><img src="media/Arun.jpg" alt="Portrait of Arun Yadav, Executive Committee Member of NEAJ"></div><div class="member-tile-body"><div class="member-tile-head"><div><div class="member-role">Executive Committee Member</div><h3 class="member-name">Arun Yadav</h3><div class="member-affil"><a href="https://www.shin-nippon.co.jp/" target="_blank" rel="noopener">Shin Nippon Air Technologies Co., Ltd.</a></div></div><a class="linkedin-btn" href="https://www.linkedin.com/in/arun-yadav-582927116/" target="_blank" rel="noopener" title="Arun Yadav on LinkedIn" aria-label="Arun Yadav on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a></div><div class="member-edu"><strong>Education:</strong> Bachelor in Mechanical Engineering, Tribhuvan University, IOE, Purwanchal Campus (2012–2016).</div><p class="member-summary">Project Control Engineer at Shin Nippon Air Technologies Co., Ltd. in Tokyo with Data Center Operations experience and a Mechanical Engineering degree from Tribhuvan University.</p><div class="member-tile-hint">See full profile &rarr;</div></div></article>
+      </div>
+    </section>
+    <details class="prev-excom-details">
+      <summary class="prev-excom-summary">
+        <span>Previous Executive Committees &amp; Sub-Committees</span>
+<span class="accordion-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+      </summary>
+      <div class="prev-excom-body">
+<h3><strong>The Sixth Executive Committee Of NEAJ</strong></h3>
+<p>(2022.4 – till now)</p><figure class="excom-photo-box"><img src="media/6thcom.jpeg" alt="The Sixth Executive Committee of NEAJ"><figcaption>Sixth Executive Committee of NEAJ</figcaption></figure>
+
+<hr>
+<h3><strong>The Fifth Executive Committee of NEAJ<br>
+</strong></h3>
+<p><strong>(2021.4 – 2022.3)</strong></p><figure class="excom-photo-box"><img src="media/5thcom.jpg" alt="The Fifth Executive Committee of NEAJ"><figcaption>Fifth Executive Committee of NEAJ (2021.4 – 2022.3)</figcaption></figure>
+
+<hr>
+<h3><strong>Former executive committees of NEAJ</strong></h3>
+<p><strong>The Fourth Executive Committee of NEAJ<br>
+</strong></p>
+<p><strong>(2019.8- 2021.3)</strong></p><figure class="excom-photo-box"><img src="media/4thcom.png" alt="The Fourth Executive Committee of NEAJ"><figcaption>Fourth Executive Committee of NEAJ (2019.8 – 2021.3)</figcaption></figure>
+<hr>
+<p><strong>The Third Executive Committee of NEAJ<br>
+</strong></p>
+<p><strong>(2017.8- 2019.8)</strong></p>
+<div dir="ltr">1. President: Er. Dr. Achyut Sapkota, National Institute of Technology, Kisarazu</div>
+<div dir="ltr">2. Vice President: Er. Abilash Pokhrel, Oriental Consultants Global Co. Ltd.</div>
+<div dir="ltr">3. General Secretary: Er. Satish Bhagat, Tokyo Institute of Technology</div>
+<div dir="ltr">4. Treasurer: Er. Subash Ghimire, Saitama University</div>
+<div dir="ltr">5. Member: Er. Sanjeema Bajracharya, Tokyo Institute of Technology</div>
+<div dir="ltr">6. Member: Er. Shital Babu Acharya, Tokyo Institute of Technology</div>
+<div dir="ltr">7. Member: Er. Hari Pahari, Fuji Furikawa Engineering and Construction Co. Ltd.</div>
+<hr>
+<p><strong>The Second Executive Committee of NEAJ</strong></p>
+<p><strong>(2015.3- 2017.7)</strong></p>
+<div dir="ltr">1. President: Er. Dr. Jhabindra Prasad Ghimire, Commonwealth Engineers Co. Ltd.</div>
+<div dir="ltr">2. Vice President: Er. Rishi Ram Parajuli, Kyoto University</div>
+<div dir="ltr">3. General Secretary: Er. Bibas Guragai, University of Tokyo</div>
+<div dir="ltr">4. Treasurer: Er. Rocky Talchabhadel, Kyoto University</div>
+<div dir="ltr">5. Member: Er. Pradip Adhikari, University of Tokyo</div>
+<div dir="ltr">6. Member: Er. Jenisha Singh, Tokyo Institute of Technology</div>
+<div dir="ltr">7. Member: Er. Naba Raj Shrestha, Commonwealth Engineers Co. Ltd.</div>
+<details class="msg-box"><summary>Message from President Dr. Jhabindra Prasad Ghimire</summary><div>
+<p>Dear Nepalese Engineer Colleagues and Guests It is my pleasure to welcome you in the homepage of Nepalese Engineers Association, Japan (NEAJ) on behalf of the second executive committee. The NEAJ is an organization of Nepalese engineers residing in Japan. Its main aim is to facilitate mutual cooperation and support for the professional welfare and development among Nepalese engineers, and effectively contribute for the development of our home country Nepal. We have already formed sub-committees to effectively carry out several activities.</p>
+<p>In April 25, 2015, we had a great earthquake disaster in Nepal. We lost thousands of people and we had unimaginable amount of economic loss. Still, we are far away from returning to normalcy. Nepalese people have demonstrated the example of civilized society by showing their patience in this difficult time. The role of engineers has increased ever than before after this earthquake disaster. We as an engineering community living in Japan could contribute for the infrastructure development of the country. I think NEAJ could play an important role in this mission.<br>
+We sincerely expect the active participation of NEAJ colleagues in our activities. Also, we expect valuable suggestions from our guests.</p>
+<p>Thank you very much.</p>
+<p>With Best Regards,</p>
+<p>Dr. Jhabindra Prasad Ghimire</p>
+<p>President, NEAJ</p>
+</div></details><hr>
+<p><strong>The First Executive Committee of NEAJ</strong></p>
+<p><strong>(2014.8- 2015.3)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td>NEA ID</td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Er. Dr. Badri Bhakta Shrestha</td>
+<td>5928</td>
+<td>Public Work Research Institute</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Er. Dr. Priza Kayestha</td>
+<td>10833</td>
+<td>Tokyo Institute of Technology</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Er. Pawan Kumar Bhattarai</td>
+<td>5793</td>
+<td>Kyoto University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Er. Rocky Talchabhadel
+<p>Er. Khagendra Belbase (till 2015.01.18)</p></td>
+<td>12002
+<p>11648</p></td>
+<td>Kyoto University
+<p>Tokyo Institute of Technology</p></td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Amit Regmi</td>
+<td>10187</td>
+<td>E &amp;T Japan Co. Ltd</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Anu Aryal</td>
+<td>14644</td>
+<td>Chiba University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Sapana Poudel</td>
+<td>12961</td>
+<td>The University of Tokyo</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3><strong>Former executive committees of NEA-JC</strong></h3>
+<p><strong>1. The Eighth Executive Committee, NEA-JC (2013.5-2014.7)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Er. Dr. Achyut Sapkota</td>
+<td>6567</td>
+<td>Chiba University</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Er. Dr. Ugendra Regmi (till2013.10)<br>
+Er. Dr. Badri Bhakta Shrestha</td>
+<td>6218
+<p>5928</p></td>
+<td>Chubu University
+<p>Public Work Research Institute</p></td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Er. Kamal Kumar Adhikari</td>
+<td>13260</td>
+<td>Saitama University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Er. Abilash Pokhrel</td>
+<td>12787</td>
+<td>Tokyo University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Narayan Marasini</td>
+<td>7641</td>
+<td>Ehime University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er.Khagendra Belbase</td>
+<td>11648</td>
+<td>Tokyo Institute of Technology</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Pawan Kumar Bhattarai</td>
+<td>5793</td>
+<td>Kyoto University</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>2. The Seventh Executive Committee, NEA-JC </strong><strong>(2012.5-2013.4)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td></td>
+<td>
+<table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>President</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Dr. Netra Prakash Bhandary</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 2120)</td>
+</tr>
+<tr>
+<td class="tr-caption">Ehime University</td>
+</tr>
+<tr>
+<td class="tr-caption">netra@ehime-u.ac.jp</td>
+</tr>
+</tbody>
+</table></div>
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Vice President</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Dr. Madhu Sudan Kayastha</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 7482)</td>
+</tr>
+<tr>
+<td class="tr-caption">Chubu University</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:inocentmadhu@yahoo.com">inocentmadhu@yahoo.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Secretary</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Dhruba Panthi</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 8876)</td>
+</tr>
+<tr>
+<td class="tr-caption">The University of Tokyo</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:dhrubapanthi@yahoo.com">dhrubapanthi@yahoo.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Treasurer</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Ram Pd. Dhungana</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 9187)</td>
+</tr>
+<tr>
+<td class="tr-caption">KB Software Corporation</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:dhunganarp@gmail.com">dhunganarp@gmail.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+</tr>
+<tr>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Member</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Justin Shrestha</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID:  10375)</td>
+</tr>
+<tr>
+<td class="tr-caption">Hokkaido University</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:justin_shrestha@hotmail.com">justin_shrestha@hotmail.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Member</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Satya Narayan Sharma</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 9164)</td>
+</tr>
+<tr>
+<td class="tr-caption">Saitama University</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:snsharma005@yahoo.com">snsharma005@yahoo.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+<td>
+<div class="table-wrap"><table class="tr-caption-container">
+<tbody>
+<tr>
+<td></td>
+</tr>
+<tr>
+<td class="tr-caption"><strong>Member</strong></td>
+</tr>
+<tr>
+<td class="tr-caption">Er. Hari Bdr. Pahari</td>
+</tr>
+<tr>
+<td class="tr-caption">(NEA ID: 10596 )</td>
+</tr>
+<tr>
+<td class="tr-caption">Fuji Furukawa E&amp;C Co. Ltd</td>
+</tr>
+<tr>
+<td class="tr-caption"><a href="mailto:haripahari@gmail.com">haripahari@gmail.com</a></td>
+</tr>
+</tbody>
+</table></div>
+</td>
+</tr>
+</tbody>
+</table>
+<details class="msg-box"><summary>Message from President Er. Dr. Netra Prakash Bhandary</summary><div>
+<p>Fellow Engineers:</p>
+<p>First and foremost, I on behalf of the whole engineers community in Japan heartily welcome you to this website.</p>
+<p>Just in about eight years and with a little more than 40 members in the beginning and about 70 members at present, the Japan Center of Nepal Engineers’ Association (abbreviated as NEA-JC) has successfully established its name and has emerged as one of the prominent Nepalese professional organizations in Japan. I have no hesitations to tell you that this center of Nepal Engineers’ Association is represented by some of the talented and brilliant engineers who have spent many years in research and professional work within and outside Japan.</p>
+<p>Nepal Engineers’ Association, as such, has a current membership strength of more than 13,000, which consists of all disciplines of engineering in Nepal including Architecture and Agricultural Engineering. Although the number is seemingly high of civil engineers, this organization has been a common forum of all Nepalese engineers for the past 50 years, and this very year marks the Golden Jubilee celebration of NEA establishment. We, the 7<sup>th</sup>Executive Committee officials will have this great and rare opportunity to facilitate the celebration of one of the most glorious moments of NEA here in Japan.</p>
+<p>Establishment of Nepal Engineers’ Association as well as its Centers abroad including Japan Center must have a common goal to serve the humankind through engineering knowledge and practice. At the same time, we should not only be concerned of the welfare of engineers but also have an honest will to developing a prosperous human society through the knowledge we gain. In this sense, our first aim should always be there to build a prosperous nation, which needs to be accomplished through enormous strength of 25,000 plus Nepalese engineers on Earth. It is high time that we must re-explore why we as engineers have not been able to build a developed Nepal in the past 50 years. I hope the current Executive Committee led by me will put some of its efforts in exploring this issue and addressing them through the capacity we have.</p>
+<p>Finally, NEA-JC is not only a forum of engineers in Japan but it has also time and again attempted to include/invite non-engineer friends in/to most of its programs and events. Although, the association rules and regulations restrict non-engineer colleagues from obtaining its membership, NEA-JC in principle does not restrict our non-engineer colleagues in Japan from participating in any of its regular programs. Through this message, I would also like to invite all our Nepalese friends in Japan to come to our programs and learn some engineering issues of the world as well as motherland Nepal.</p>
+<p>Thank you.</p>
+<p>Netra Prakash Bhandary</p>
+<p>President (7<sup>th</sup>Executive Committee)</p>
+<p>Japan Center of Nepal Engineers’ Association (NEA-JC)</p>
+<p>1 May 2012</p>
+</div></details><hr>
+<p><strong>3. </strong><strong>Sixth Executive Committee of NEA-JC (2011- 2012)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Er. Dr. Vishnu Prasad Pandey</td>
+<td>6490</td>
+<td>University of Yamanashi</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Er. Dr. Maheswor Shrestha</td>
+<td>6462</td>
+<td>The University of Tokyo</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Er. Dr. Madhu Sudan Kayastha</td>
+<td>7482</td>
+<td>Chubu University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Er. Priza Kayestha</td>
+<td>10833</td>
+<td>Tokyo Inst. of Tech.</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Shaphal Subedi</td>
+<td>6815</td>
+<td>Saitama University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Dr. Kshitiz Charan Shrestha</td>
+<td>7655</td>
+<td>Kyoto University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Deepak Raj Bhat</td>
+<td>9239</td>
+<td>Ehime University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Dr. Vishnu Prasad Pandey!</summary><div>
+<p>It is my great pleasure to welcome you to the website of Nepal Engineers’ Association-Japan Center (NEA-JC) on behalf of the sixth executive committee. The NEA-JC, a professional organization of Nepalese engineers living in Japan, provides a platform for Nepalese engineers or non-engineers to develop their professionalism by organizing seminars/workshops, publishing newsletters and research digests among others. The sixth executive committee will be putting its maximum efforts to that end by optimizing available resources. I would kindly request all the members and well-wishers to support us by actively participating in all the NEA-JC programs and providing advices and constructive criticisms.</p>
+<p>The NEA-JC programs are open to all Nepalese living in Japan irrespective of their affiliation or profession. Please do check this website frequently to know about a new program. You are welcomed to the NEA-JC programs either as a presenter or as an ordinary participant.</p>
+<p>We look forward to get your full cooperation to make NEA-JC an active and effective professional organization.</p>
+<p>Thank you!</p>
+<p>Vishnu Prasad Pandey</p>
+</div></details><hr>
+<p><strong>4. Fifth Executive Committee of NEA-JC (2010- 2011)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Er. Dr. Hari Ram Parajuli</td>
+<td>4666</td>
+<td>Ritsumeikan University</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Er. Dr. Chaitanya Raj Adhikari</td>
+<td>4850</td>
+<td>AIST</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Er. Shanker Dhakal</td>
+<td>7735</td>
+<td>Ehime University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Er. Tilak Pokharel</td>
+<td>9397</td>
+<td>The University of Tokyo</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Maheswor Shrestha</td>
+<td>6462</td>
+<td>The University of Tokyo</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Ugendra Regmi</td>
+<td>6218</td>
+<td>Chubu University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Er. Huma Kanta Mishra</td>
+<td>4377</td>
+<td>Kyoto University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Dr. Hari Ram Parajuli</summary><div>
+<p>Dear Colleagues</p>
+<p>I am very happy to welcome you to this professional organization on-behalf of fifth executive committee. After hard effort made by dedicated seniors and continuous support of all young and dynamic engineers, NEA-JC was established and has come to this stage. We will continue all the activities that have been doing by previous committees and explore new possibilities. I assure you that executive committee will put the best effort. The executive committee also expects active participation and support from all members and well-wisher to take NEA-JC to a newer height.</p>
+<p>Nepal is in the verge of social and political transformation. Another point which is very important but seems less prioritized is economical transformation which can only be achieved from accelerated development. Engineers are the key elements of development process. I believe that engineers and its organization –NEA and centers, can contribute towards economical transformation through industrial linkage, academic research and professional development maintaining the harmony, coordination and understanding among members. The knowledge and experience gained by Nepali engineers while working or studying in Japan would definitely benefit the country.</p>
+<p>I always expect and welcome constructive comments and suggestions.</p>
+<p>Thank you very much.</p>
+<p>Hari Ram Parajuli</p>
+</div></details><hr>
+<p><strong>5. Fourth Executive Committee of NEA-JC (2009- 2010)</strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Ved Prasad Kafle</td>
+<td>7481</td>
+<td>NICT</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Roshan Bhakta Bhandari</td>
+<td>5414</td>
+<td>Kyoto University</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Bhoj Raj Pantha</td>
+<td>5934</td>
+<td>KEI</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Vishnu Prasad Pandey</td>
+<td>6490</td>
+<td>Yamanashi University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Ram Prasad Dhungana</td>
+<td>9187</td>
+<td>Kyushu University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Laxmi Prasad Suwal</td>
+<td>8841</td>
+<td>The University of Tokyo</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Ram Krishna Regmi</td>
+<td>5469</td>
+<td>Kyoto University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Er. Dr. Ved Prasad Kafle:</summary><div>
+<p>Welcome to the NEA-JC website!</p>
+<p>Nepal Engineers’ Association – Japan Chapter (NEA-JC) is a professional organization of Nepalese engineers living in Japan. NEA-JC has been helping its members to develop their professionalism and consequently contribute to the development of Nepal. For this purpose, it has been frequently organizing workshop or symposium programs, where the members gather together to share their research and professional experiences.</p>
+<p>The NEA-JC programs are open to all Nepalese engineers or non-engineers living in Japan, irrespective of their affiliation or profession. Please do check this website frequently to know about a new program. NEA-JC welcomes you to the program if you wish to present your paper or participate just as audience.</p>
+<p>NEA-JC has also been collecting research papers from the members and publishing them in the form of research digest every year. All the workshop proceedings and research database are available in this website.</p>
+<p>NEA-JC provides help to Nepalese engineers living in Japan, who have not got NEA membership yet, to apply for the NEA membership. It collects the application forms for new membership as well as for renewal of the existing membership, forwards the applications to the NEA Head Office in Nepal, and distributes the membership cards to the applicants after receiving them from the Head Office. Therefore, if you are a Nepalese engineer living in Japan and willing to be an NEA member, please contact the membership management committee (contact information is available in this webpage).</p>
+<p>The current executive committee is endeavoring to make NEA-JC an active and effective professional organization. It is expecting constructive supports from its members and well-wishers. It will be happy to receive your suggestions. The contact email list is available above.</p>
+<p>Once again, thank you very much for visiting this website.</p>
+<p>Ved Prasad Kafle</p>
+</div></details><hr>
+<p><strong>6. Third Executive Committee of NEA-JC (2008- 2009) </strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Basanta Kumar Gautam</td>
+<td>3745</td>
+<td>Private Limited STEM</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Ved Prasad Kafle</td>
+<td>7481</td>
+<td>NICT</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Netra Prasad Gyawali</td>
+<td>7612</td>
+<td>Kyoto University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Madhu Sudan Kayastha</td>
+<td>7482</td>
+<td>Chubu University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Akhilesh Kumar Karna</td>
+<td>2712</td>
+<td>Nippon Koei</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Bhoj Raj Pantha</td>
+<td>5934</td>
+<td>Ehime University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Roshan Bhakta Bhandari</td>
+<td>5414</td>
+<td>Kyoto University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Er. Dr. Basanta Kumar Gautam:</summary><div>
+<p>Dear Nepalese Engineer colleagues and guests, it is my pleasure to welcome you in the homepage of Nepal Engineers’ Association-Japan Chapter (NEA-JC).</p>
+<p>I want to thank you all for giving us this opportunity to serve you.</p>
+<p>NEA-JC was established five years ago. I want to thank the ad hoc committee and all the engineer friends involved in its establishment. Their hard work and dedication is really praiseworthy.</p>
+<p>Two executive committees of NEA-JC have already completed their tenure successfully. During the tenure of these two committees, NEA-JC strengthened its presence among Nepalese engineers in Japan and also accomplished many tasks. We know that we have a hard work ahead to continue the great tradition established by previous committees. We accept this challenge and will do our best to serve the NEA-JC community. We will continue all the past activities and will also try to start new activities.</p>
+<p>The third executive committee of NEA-JC has just assumed its office. We are now discussing plans for our tenure. We will move ahead by forming different sub-committees for membership, publication, web page management and event management works. Works on establishing and developing relationships with other organizations will also continue. We are planning to establish relationship with other engineering professional organizations in Japan as well as continuing to work together with some Nepalese organizations.</p>
+<p>We expect that all of our respected NEA-JC members will provide us their valuable suggestions and feedbacks and give us chance to improve our works. Suggestions from non NEA-JC member guests are also heartily welcome.</p>
+<p>Thank you very much.</p>
+<p>Basanta Kumar Gautam</p>
+</div></details><hr>
+<p><strong>7. Second Executive Committee of NEA-JC (2007- 2008) </strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Tara Nidhi Lohani</td>
+<td>1747</td>
+<td>GeoResearch Institute, Kobe</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Basant Kumar Gautam</td>
+<td>3745</td>
+<td>Chubu University</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Bijay Giri</td>
+<td>5498</td>
+<td>Hokkaido University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Sanat Wagle</td>
+<td>6560</td>
+<td>Saitama University.</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Deependra Kumar Jha</td>
+<td>6927</td>
+<td>Hiroshima University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Surendra Bahadur Tamrakar</td>
+<td>3287</td>
+<td>Hokkaido University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Badri Bhakta Shrestha</td>
+<td>5928</td>
+<td>Kyoto University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Er. Dr. Taranidhi Lohani:</summary><div>
+<p><em>Welcome to Nepalese Engineer Colleagues and Guests to NEA-JC Homepage. </em></p>
+<p>It is my pleasure to welcome you all on behalf of Nepal Engineers’ Association-Japan Chapter (NEA-JC), the 2nd international Chapter of Nepal Engineers’ Association (NEA). This Chapter was realized 4 years back with the dedicated efforts of many colleagues. I like to convey heartfelt thanks to all these great fellows, at first. I wish that NEA-JC will maintain the original spirit and keep on becoming an important bridge between the Nepalese engineering community residing in Japan and at Home.</p>
+<p>NEA-JC is established in one of the most advanced countries of the world and our members have the privilege of observing technological excellence with their own eyes. Combining experience and expertise, there is a big scope for our colleagues to play a vital role in the nation development. I hope that NEA-JC will be an ideal platform to work together and transfer suitable technology and resources back home.</p>
+<p>Developing professionalism and promoting friendly relations among Nepalese engineers in Japan besides providing an easy access to the news and programs of NEA Head Office to its members are the prime objective of this Chapter. I assure you that current executive committee will be putting its maximum efforts in achieving NEA-JC objectives. Currently, we are moving ahead by forming different subcommittees; Publication Committee, Membership Management Committee, Web Page Management Committee and Event Management Committee. Active participation, suggestions and feedback of all members are very important for the development of this quite young organization. Please keep your messages flowing.</p>
+<p>We are also open to hear from our well-wishers outside NEA-JC.</p>
+<p>Thank you very much.</p>
+<p>Tara Nidhi Lohani</p>
+</div></details><hr>
+<p><strong>8. First Executive Committee of NEA-JC (2006- 2007) </strong></p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td><strong>Position</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>NEA ID</strong></td>
+<td><strong>Affiliation</strong></td>
+</tr>
+<tr>
+<td>President</td>
+<td>Shobhar Dhakal</td>
+<td>2330</td>
+<td>Institute for Global Environmental Strategies</td>
+</tr>
+<tr>
+<td>Vice President</td>
+<td>Bipin Kumar Pathak</td>
+<td>2782</td>
+<td>Yamanashi University</td>
+</tr>
+<tr>
+<td>Secretary</td>
+<td>Gyanendra Regmi</td>
+<td>5216</td>
+<td>Yamanashi University</td>
+</tr>
+<tr>
+<td>Treasurer</td>
+<td>Basanta Kumar Gautam</td>
+<td>3745</td>
+<td>Chubu University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Surya Raj Acharya</td>
+<td>1392</td>
+<td>Institute for Transport Policy</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Tara Nidhi Lohani</td>
+<td>1747</td>
+<td>Kobe University</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Bijay Giri</td>
+<td>5498</td>
+<td>Hokkaido University</td>
+</tr>
+</tbody>
+</table></div>
+<details class="msg-box"><summary>Message from President Er. Dr. Shobakar Dhakal:</summary><div>
+<p>NEA is a premier professional organization of Nepali engineers with long history. With the extension of NEA in Japan, we are hoping that both Nepali engineers residing in Japan as well as NEA as a whole will benefit greatly. Japan is a world renowned place for engineering marvel. Nepali engineers working or studying in this technological excellence can play important role in uplifting the engineering profession in Nepal by joining hands with NEA. NEA-JC would facilitate this process acting as a bridge as well as bringing Nepali engineering community together in Japan.</p>
+<p>We welcome your suggestions and comments to develop NEA-JC further as it is newly established and young at this moment. I assure you that the Executive Committee will put its best efforts.</p>
+<p>Thank you very much.</p>
+<p>Shobhakar Dhakal</p>
+</div></details><hr>
+<hr><h2>NEAJ Sub-Committees</h2>
+<div><strong>Membership Management Committee </strong></div>
+<div>Co-ordinator :- Er. Naba Raj Shrestha</div>
+<div>Member:- Er. Rocky Talchabhadel</div>
+<div><strong>Event Management Committee</strong></div>
+<div>Co-ordinator :- Rishi Ram Parajuli</div>
+<div>Member:- Er. Kunz Ananda Vaidhya</div>
+<div><strong>Web Manager:- </strong>Er. Pradip Adhikari
+    </div>
+    </div>
+      </div>
+    </details>
+    <div id="memberModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="memberModalName">
+      <div class="excom-modal-dialog">
+        <div class="excom-modal-top">
+          <div>
+            <div class="member-role" id="memberModalRole"></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 class="member-name" id="memberModalName" style="font-size:1.3rem;"></h2>
+              <a class="linkedin-btn" id="memberModalNameLinkedin" href="#" target="_blank" rel="noopener" title="LinkedIn Profile" aria-label="LinkedIn Profile"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a>
+            </div>
+            <div class="member-affil" id="memberModalAffil"></div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeMemberModalBtn">Close</button>
+        </div>
+        <div class="excom-modal-photo" id="memberModalPhotoWrap">
+          <img id="memberModalImg" src="" alt="NEAJ event or community photograph">
+        </div>
+        <div class="member-edu" id="memberModalEdu" style="margin-bottom:14px;"></div>
+          <div class="excom-modal-bio" id="memberModalBio"></div>
+      </div>
+    </div>
+<div id="data-member-ujjwal" hidden data-role="President" data-name="Ujjwal Mishra" data-photo="media/Ujjwal.jpg" data-edu="B.E. in Mechanical and Intelligent Systems Engineering, Tokyo Institute of Technology (2014–2018)." data-linkedin="https://www.linkedin.com/in/ujmishra/"><div class="src-affil"><a href="https://nihoncode.com/" target="_blank" rel="noopener">Nihon Code Inc.</a> &bull; <a href="https://www.japaneseresume.com/" target="_blank" rel="noopener">JapaneseResume.com</a></div><div class="src-bio"><p>Founder and CEO of Nihon Code Inc. and creator of JapaneseResume.com in Tokyo, focused on building practical software tools and IT consulting that help professionals and businesses navigate the Japanese market.</p><p>A Tokyo Institute of Technology graduate (B.E. in Mechanical and Intelligent Systems Engineering, 2014–2018), Ujjwal previously served as Chief Operating Officer at Tokyo Techies (2021–2026), helping scale team headcount and revenue, guide client software delivery, and launch products including Kotae and Klever Suite after earlier roles in factory automation and industrial research in Japan.</p></div></div>
+    <div id="data-member-binod" hidden data-role="General Secretary" data-name="Binod Kumar Shrestha" data-photo="media/Binod.jpg" data-edu="Ph.D. (2018–2022) and M.Eng. (2016–2018) in Structural Dynamics and Earthquake Engineering, Tokyo Institute of Technology; B.E. in Civil Engineering, Institute of Engineering, Nepal (2011–2015)." data-linkedin="https://www.linkedin.com/in/binod-kumar-shrestha-26a29aaa/"><div class="src-affil"><a href="https://www.penta-ocean.co.jp/english/" target="_blank" rel="noopener">Penta-Ocean Construction Co., Ltd.</a></div><div class="src-bio"><p>Chief Structural Engineer (主任) in the Architecture Division at Penta-Ocean Construction Co., Ltd. in Tokyo, working on structural design and seismic resilience across domestic and international projects.</p><p>Trained in structural dynamics and earthquake engineering at Tokyo Institute of Technology (Ph.D., 2018–2022; M.Eng., 2016–2018) following a B.E. in Civil Engineering from Tribhuvan University's Institute of Engineering in Nepal (2011–2015), Binod has authored peer-reviewed journal and conference papers on earthquake engineering and previously worked with NSET in Nepal.</p></div></div>
+    <div id="data-member-nikesh" hidden data-role="Treasurer" data-name="Nikesh Maharjan" data-photo="media/Nikesh.jpg" data-edu="Master&#x27;s in Civil and Environmental Engineering (Structural Mechanics and Dynamics), Saitama University (2017–2019); B.E. in Civil Engineering, Kathmandu Engineering College (2008–2011)." data-linkedin="https://www.linkedin.com/in/nikesh-maharjan-3b728b78/"><div class="src-affil"><a href="https://www.commonwealth.co.jp/" target="_blank" rel="noopener">Commonwealth Engineers Co., Ltd.</a></div><div class="src-bio"><p>Chief Engineer at Commonwealth Engineers Co., Ltd. in Yokohama, leading structural design teams and engineering coordination across major international energy, chemical, and processing plant projects.</p><p>Holding a Master's degree in Civil and Environmental Engineering (Structural Mechanics and Dynamics) from Saitama University (2017–2019, ADB-JSP scholar) and a B.E. in Civil Engineering from Kathmandu Engineering College (2008–2011), Nikesh brings structural analysis and design experience from Japan and abroad alongside post-2015 earthquake school reconstruction and civil construction work in Nepal.</p></div></div>
+    <div id="data-member-kalpana" hidden data-role="Executive Committee Member" data-name="Kalpana Rajbanshi" data-photo="media/Kalpana.jpg" data-edu="B.E. in Mechanical Engineering, Tribhuvan University, IOE, Purwanchal Campus (2013–2017)." data-linkedin="https://www.linkedin.com/in/kalpana-rajbanshi-622ab2250/"><div class="src-affil"><a href="https://www.tte-net.com/en/" target="_blank" rel="noopener">Takasago Thermal Engineering Co., Ltd.</a></div><div class="src-bio"><p>Mechanical Engineer at Takasago Thermal Engineering Co., Ltd. in Tokyo, working on building equipment design covering HVAC, ventilation, plumbing, sanitary, and fire-fighting systems.</p><p>A graduate of Tribhuvan University, IOE, Purwanchal Campus (B.E. in Mechanical Engineering, 2013–2017), Kalpana works with CADWe'll Tfas, Revit, and AutoCAD in Japan and previously gained industrial plant design experience at Cosmo Engineering Co., Ltd. in Tokyo as well as engineering drafting experience in Nepal.</p></div></div>
+    <div id="data-member-arun" hidden data-role="Executive Committee Member" data-name="Arun Yadav" data-photo="media/Arun.jpg" data-edu="Bachelor in Mechanical Engineering, Tribhuvan University, IOE, Purwanchal Campus (2012–2016)." data-linkedin="https://www.linkedin.com/in/arun-yadav-582927116/"><div class="src-affil"><a href="https://www.shin-nippon.co.jp/" target="_blank" rel="noopener">Shin Nippon Air Technologies Co., Ltd.</a></div><div class="src-bio"><p>Project Control Engineer at Shin Nippon Air Technologies Co., Ltd. in Tokyo, handling on-site construction management, district heating and cooling systems, piping and ducting engineering, safety and quality oversight, and commissioning alongside Data Center Operations experience.</p><p>A graduate of Tribhuvan University, IOE, Purwanchal Campus (Bachelor in Mechanical Engineering, 2012–2016), Arun has built project and site engineering experience across Shin Nippon Air Technologies, Toyo Construction Co., Ltd., and Kinden Corporation in Japan and overseas.</p></div></div>
+  </main>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--navy);">Nepalese Engineers Association, Japan (NEAJ)</strong><br>
+        Japan Secretariat &bull; <a href="mailto:neaj.office@gmail.com">neaj.office@gmail.com</a> &bull; <a href="https://www.facebook.com/neajapan/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="committee.html">Committees</a>
+        <a href="symposiums.html">Symposiums</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var navBtn = document.getElementById('navToggle');
+  var navMenu = document.getElementById('siteNav');
+  if (navBtn && navMenu) {
+    navBtn.addEventListener('click', function() {
+      var open = navMenu.classList.toggle('open');
+      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var sp = navBtn.querySelector('span');
+      if (sp) sp.textContent = open ? 'Close' : 'Menu';
+    });
+  }
+
+  var backdrop = document.getElementById('memberModalBackdrop');
+  var closeBtn = document.getElementById('closeMemberModalBtn');
+
+  function closePopup() {
+    if (backdrop) backdrop.classList.remove('is-open');
+  }
+
+  function openPopup(memberId) {
+    var src = document.getElementById('data-' + memberId);
+    if (!src || !backdrop) return;
+    document.getElementById('memberModalRole').textContent = src.getAttribute('data-role') || '';
+    document.getElementById('memberModalName').textContent = src.getAttribute('data-name') || '';
+    var affilSrc = src.querySelector('.src-affil');
+    document.getElementById('memberModalAffil').innerHTML = affilSrc ? affilSrc.innerHTML : '';
+    var photoUrl = src.getAttribute('data-photo') || '';
+    var photoWrap = document.getElementById('memberModalPhotoWrap');
+    var imgEl = document.getElementById('memberModalImg');
+    if (photoUrl && imgEl && photoWrap) {
+      imgEl.src = photoUrl;
+      imgEl.alt = src.getAttribute('data-name') || '';
+      photoWrap.style.display = 'flex';
+    } else if (photoWrap) {
+      photoWrap.style.display = 'none';
+    }
+    document.getElementById('memberModalEdu').innerHTML = '<strong>Education:</strong> ' + (src.getAttribute('data-edu') || '');
+      var liUrl = src.getAttribute('data-linkedin') || '';
+      var liIcon = document.getElementById('memberModalNameLinkedin');
+      if (liIcon) {
+        if (liUrl) {
+          liIcon.setAttribute('href', liUrl);
+          liIcon.setAttribute('title', (src.getAttribute('data-name') || 'Member') + ' on LinkedIn');
+          liIcon.setAttribute('aria-label', (src.getAttribute('data-name') || 'Member') + ' on LinkedIn');
+          liIcon.style.display = 'inline-flex';
+        } else {
+          liIcon.style.display = 'none';
+        }
+      }
+    var bioSrc = src.querySelector('.src-bio');
+    document.getElementById('memberModalBio').innerHTML = bioSrc ? bioSrc.innerHTML : '';
+    backdrop.classList.add('is-open');
+  }
+
+  // Stop clicks on company links or LinkedIn buttons from triggering card modal
+  document.querySelectorAll('.member-tile a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  });
+
+  document.querySelectorAll('.member-tile').forEach(function(tile) {
+    tile.addEventListener('click', function() {
+      var mid = tile.getAttribute('data-member-id');
+      if (mid) openPopup(mid);
+    });
+    tile.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var mid = tile.getAttribute('data-member-id');
+        if (mid) openPopup(mid);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closePopup);
+  if (backdrop) {
+    backdrop.addEventListener('click', function(e) {
+      if (e.target === backdrop) closePopup();
+    });
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePopup();
+  });
+});
+</script>
+</body>
+</html>

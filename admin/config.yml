@@ -1,0 +1,154 @@
+backend:
+  name: github
+  repo: neajc/neajc-website
+  branch: main
+
+site_url: https://neajc.org
+media_folder: "media"
+public_folder: "media"
+
+collections:
+  - name: "news_and_downloads"
+    label: "News & Downloads"
+    files:
+      - name: "announcements"
+        label: "New Events & Announcements (Home Page)"
+        file: "content/announcements.json"
+        fields:
+          - label: "Announcements (Newest First — appear at the top of the Home page list)"
+            name: "items"
+            widget: "list"
+            allow_add: true
+            fields:
+              - { label: "Date (YYYY-MM-DD)", name: "date", widget: "string", hint: "Example: 2026-12-15" }
+              - { label: "Headline", name: "title", widget: "string" }
+              - { label: "Short Summary", name: "summary", widget: "text", required: false }
+              - { label: "Link URL (optional)", name: "link", widget: "string", required: false, hint: "Example: docs/report.pdf or https://..." }
+
+      - name: "downloads"
+        label: "Downloads & Documents Archive"
+        file: "content/downloads.json"
+        fields:
+          - label: "Documents (Top item appears first on Downloads page)"
+            name: "items"
+            widget: "list"
+            allow_add: true
+            fields:
+              - { label: "Document Name", name: "title", widget: "string" }
+              - { label: "Category", name: "category", widget: "string", default: "Symposium", hint: "Examples: Symposium, Newsletter, Workshop, Official Document, General" }
+              - { label: "File (Upload PDF or Document)", name: "file", widget: "file", media_folder: "/docs", public_folder: "docs" }
+              - { label: "Format Label", name: "format", widget: "string", default: "PDF", required: false }
+
+  - name: "main_pages"
+    label: "Home, Committee & Membership"
+    files:
+      - name: "home"
+        label: "Home Page"
+        file: "content/home.json"
+        fields:
+          - { label: "Featured Announcement Title", name: "hero_title", widget: "string" }
+          - { label: "Featured Announcement Link", name: "hero_link", widget: "string" }
+          - { label: "Featured Handover / Banner Photo", name: "hero_image", widget: "image", media_folder: "/media", public_folder: "media" }
+          - { label: "About NEAJ Section Text", name: "about_body", widget: "markdown" }
+
+      - name: "committee"
+        label: "Executive Committee Page"
+        file: "content/committee.json"
+        fields:
+          - label: "Key Priorities Ahead"
+            name: "priorities"
+            widget: "list"
+            fields:
+              - { label: "Priority Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Executive Committee Members"
+            name: "members"
+            widget: "list"
+            fields:
+              - { label: "Member ID (do not change)", name: "id", widget: "string" }
+              - { label: "Full Name", name: "name", widget: "string" }
+              - { label: "Role / Title", name: "role", widget: "string" }
+              - { label: "Portrait Photo", name: "photo", widget: "image", media_folder: "/media", public_folder: "media", required: false }
+              - { label: "LinkedIn Profile URL", name: "linkedin", widget: "string", required: false }
+              - { label: "Short Card Summary", name: "summary", widget: "text" }
+              - { label: "Full Profile Bio (Popup)", name: "bio", widget: "markdown" }
+
+      - name: "membership"
+        label: "Membership Page"
+        file: "content/membership.json"
+        fields:
+          - { label: "Top Subtitle", name: "page_lead", widget: "text" }
+          - { label: "Why Join NEAJ Intro", name: "why_join_intro", widget: "text" }
+          - label: "Why Join NEAJ Bullet Points"
+            name: "benefits"
+            widget: "list"
+            fields:
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "Annual Dues Heading", name: "dues_heading", widget: "string" }
+          - { label: "Annual Dues Summary", name: "dues_summary", widget: "string" }
+          - { label: "Dues Note", name: "dues_note", widget: "string" }
+          - { label: "Google Form Embed URL", name: "google_form_url", widget: "string" }
+          - { label: "Bottom Facebook CTA Heading", name: "facebook_heading", widget: "string" }
+          - { label: "Bottom Facebook CTA Text", name: "facebook_text", widget: "text" }
+          - { label: "Facebook Page URL", name: "facebook_url", widget: "string" }
+
+  - name: "other_pages"
+    label: "All Other Website Pages"
+    files:
+      - name: "about"
+        label: "About NEAJ & History"
+        file: "content/pages/about.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "election"
+        label: "7th Executive Committee Election Article"
+        file: "content/pages/7th-executive-committee-election.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "symposiums"
+        label: "Annual Symposiums & Webinars"
+        file: "content/pages/symposiums.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "nea-day"
+        label: "NEA Day Celebrations"
+        file: "content/pages/nea-day.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "newsletters"
+        label: "Newsletters"
+        file: "content/pages/newsletters.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "research"
+        label: "Research Database & Digests"
+        file: "content/pages/research.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "members"
+        label: "Members Directory"
+        file: "content/pages/members.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }
+      - name: "contact"
+        label: "Contact NEAJ"
+        file: "content/pages/contact.md"
+        fields:
+          - { label: "Browser Tab Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "string", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown" }

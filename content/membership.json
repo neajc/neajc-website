@@ -1,0 +1,29 @@
+{
+  "page_lead": "Open to engineers, researchers, and students across Japan. Anyone can join or renew at any time of the year.",
+  "why_join_intro": "Build lasting connections across engineering disciplines and cities in Japan while supporting an active, member-run community.",
+  "benefits": [
+    {
+      "title": "Technical Symposiums & Talks",
+      "description": "Join sessions and discussions spanning civil, structural, mechanical, building systems, infrastructure, data centers, and software engineering."
+    },
+    {
+      "title": "Career & Japan Workplace Exchange",
+      "description": "Compare practical insights on engineering roles, corporate culture, and career progression in Japan."
+    },
+    {
+      "title": "Mentorship & Peer Support",
+      "description": "Connect with students and early-career engineers arriving in Japan and share practical guidance."
+    },
+    {
+      "title": "Japan–Nepal Engineering Ties",
+      "description": "Take part in initiatives and knowledge exchange linking engineering experience in Japan with Nepal."
+    }
+  ],
+  "dues_heading": "Annual Membership (FY 2027)",
+  "dues_summary": "Professional: JPY 1,000 • Student / Associate: JPY 500",
+  "dues_note": "Bank transfer instructions are sent by email after submission.",
+  "google_form_url": "https://docs.google.com/forms/d/e/1FAIpQLScLFV2KK3cum5CkfFAaOU2ow9jhgt4wXxBlPXAhUUcrhhLHjw/viewform?embedded=true&hl=en",
+  "facebook_heading": "Follow NEAJ on Facebook for Updates",
+  "facebook_text": "Stay up to date with upcoming symposiums, engineering meetups, announcements, and community activities across Japan. For membership questions, contact [neaj.office@gmail.com](mailto:neaj.office@gmail.com).",
+  "facebook_url": "https://www.facebook.com/neajapan/"
+}

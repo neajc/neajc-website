@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Rijal Published a Book — Nepalese Engineers Association, Japan (NEAJ)</title>
+  <link rel="icon" href="../assets/neaj-logo.jpg">
+  <style>
+:root {
+  --navy: #0f2942;
+  --navy-light: #1e3a5f;
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --link: #1d4ed8;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: inline-flex; align-items: center; text-decoration: none !important; flex-shrink: 0; }
+.brand-logo { width: 66px; height: 66px; object-fit: contain; display: block; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--subtle); }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; flex: 1; gap: 14px; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.nav-group { position: relative; }
+.nav-item {
+  color: var(--ink);
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover, .nav-group:hover .nav-item, .nav-group.open .nav-item { background: var(--subtle); color: var(--navy); }
+.nav-item.active { color: var(--navy); font-weight: 600; background: #eef2ff; }
+.caret { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+.nav-group:hover .caret, .nav-group.open .caret { transform: rotate(180deg); color: var(--navy); }
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 250;
+  padding: 6px;
+}
+.nav-group:hover .dropdown, .nav-group.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: background 0.12s, color 0.12s;
+}
+.dropdown a:hover { background: var(--subtle); color: var(--navy); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(185, 28, 28, 0.25);
+  transition: background 0.15s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.container { max-width: 1180px; margin: 28px auto 64px auto; padding: 0 24px; }
+.page-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+h1 { margin: 0 0 20px 0; font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; line-height: 1.25; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.32rem; font-weight: 700; color: var(--navy); letter-spacing: -0.015em; margin: 2.1em 0 0.8em 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin: 1.4em 0 0.5em 0; }
+p { margin: 0 0 1em 0; color: var(--text); }
+ul, ol { margin: 0 0 1.2em 0; padding-left: 1.45em; color: var(--text); }
+li { margin-bottom: 0.45em; }
+main a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; font-weight: 600; }
+main a:hover { color: var(--accent); }
+main a.btn { text-decoration: none !important; }
+hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
+.lead-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.lead-copy h1 { border-bottom: none; padding-bottom: 0; margin-bottom: 10px; font-size: 1.95rem; color: var(--navy); }
+.lead-meta { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; margin-bottom: 16px; }
+.lead-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.featured-panel { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 22px 24px; }
+.featured-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+.featured-panel h2 { font-size: 1.1rem; border: none; padding: 0; margin: 0 0 8px 0; color: var(--ink); }
+.featured-panel p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+.featured-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #ffffff !important; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid var(--navy); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { background: var(--navy-light); border-color: var(--navy-light); }
+.btn-accent { background: var(--accent); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--navy) !important; border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--subtle); border-color: var(--navy); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 16px 0 20px 0; }
+.search-input { flex: 1 1 260px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 14px; font-family: var(--sans); background: var(--surface); color: var(--ink); }
+.search-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1); }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; }
+.pill:hover { background: #e2e8f0; color: var(--ink); }
+.pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.filter-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.ledger { border-top: 1px solid var(--border); }
+.ledger-row { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 8px; border-bottom: 1px solid var(--border); align-items: baseline; transition: background 0.12s; }
+.ledger-row:hover { background: var(--subtle); }
+.ledger-date { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-row.recent .ledger-date { color: var(--navy); }
+.ledger-body { font-size: 14.5px; color: var(--ink); min-width: 0; word-wrap: break-word; }
+.ledger-body div, .ledger-body p { margin: 4px 0; color: var(--text); }
+.ledger-body strong { color: var(--ink); }
+.member-list-cols { column-count: 3; column-gap: 28px; padding-left: 22px; margin: 18px 0; }
+.member-list-cols li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 8px; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 16px 0 24px 0; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { background: var(--subtle); color: var(--navy); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--border-strong); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+.callout { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px 20px; margin: 16px 0 22px 0; font-size: 14.5px; color: var(--text); }
+.note-muted { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 14px; }
+.tag-file { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #eef2f6; color: var(--navy); text-transform: uppercase; }
+.tag-unavail { display: inline-block; font-size: 12px; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
+details.msg-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 12px 0 22px 0; }
+details.msg-box summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 14.5px; outline: none; }
+details.msg-box[open] summary { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13.5px; padding: 28px 24px; }
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-inner a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.footer-inner a:hover { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: var(--navy); text-decoration: underline; }
+@media (max-width: 980px) { .lead-grid { grid-template-columns: 1fr; } .member-list-cols { column-count: 2; } }
+@media (max-width: 880px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .brand-logo { width: 52px; height: 52px; }
+  .nav-toggle { display: inline-flex; }
+  .site-nav { display: none; width: 100%; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; gap: 8px; }
+  .site-nav.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .nav-item { width: 100%; justify-content: space-between; padding: 10px 12px; }
+  .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; border-left: 2px solid var(--border-strong); border-radius: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; display: none; }
+  .nav-group.open .dropdown { display: block; }
+  .nav-cta { width: 100%; margin-top: 4px; }
+  .container { padding: 0 14px; margin: 18px auto 40px auto; }
+  .page-sheet { padding: 24px 18px; }
+  h1 { font-size: 1.48rem; }
+  .ledger-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 4px; }
+}
+@media (max-width: 560px) { .member-list-cols { column-count: 1; } }
+</style>
+
+  <!-- NEAJ Technical SEO Start -->
+  <meta name="description" content="P 1415 — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <link rel="canonical" href="https://neajc.org/archive/posts/p-1415.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:title" content="Dr. Rijal Published a Book — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:description" content="P 1415 — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <meta property="og:url" content="https://neajc.org/archive/posts/p-1415.html">
+  <meta property="og:image" content="https://neajc.org/assets/neaj-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dr. Rijal Published a Book — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta name="twitter:description" content="P 1415 — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <meta name="twitter:image" content="https://neajc.org/assets/neaj-logo.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nepalese Engineers Association, Japan",
+  "alternateName": "NEAJ",
+  "url": "https://neajc.org/",
+  "logo": "https://neajc.org/assets/neaj-logo.jpg",
+  "email": "neaj.office@gmail.com",
+  "sameAs": [
+    "https://www.facebook.com/NEAJ.Japan/"
+  ]
+}
+</script>
+  <!-- NEAJ Technical SEO End -->
+  <meta name="robots" content="index, follow">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html" title="Nepalese Engineers Association, Japan (NEAJ)">
+        <img class="brand-logo" src="../assets/neaj-logo.jpg" alt="Nepalese Engineers Association, Japan (NEAJ) logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-links">
+          <a href="../../index.html" class="nav-item ">Home</a><a href="../../about.html" class="nav-item ">About</a><a href="../../committee.html" class="nav-item ">Executive Committee</a><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Members & Research <span class="caret">&#9662;</span></a><div class="dropdown"><a href="../../members.html">Members Directory</a><a href="../../research.html">Research Database</a></div></div><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Symposiums & Events <span class="caret">&#9662;</span></a><div class="dropdown"><a href="../../symposiums.html">Annual Symposiums & Webinars</a><a href="../../nea-day.html">NEA Day Celebrations</a><a href="../../newsletters.html">Publications & Newsletters</a></div></div><a href="../../downloads.html" class="nav-item ">Downloads</a><a href="../../contact.html" class="nav-item ">Contact</a>
+        </div>
+        <a class="nav-cta" href="../../membership.html">Join NEAJ</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main class="page-sheet">
+      <h1>Dr. Rijal Published a Book</h1>
+<div class="callout">Posted on July 28, 2018 by &bull; <a href="../../index.html">&larr; Back to Home &amp; News Timeline</a></div>
+
+<div id="js_1l" class="_5pbx userContent _3576" data-ft='{"tn":"K"}'>
+<p><span class="tag-unavail">Photo unavailable</span></p>
+<p>From Dr. Rijal:</p>
+<p>We have published the book. I would like to give congratulations to 55 authors. I have edited the Part II Adaptive Thermal Comfort &amp; Part III Adaptive Behavior, and wrote 7 chapters. If it is possible, please share to your friends.<br>
+本を出版しました。55人の著者の皆様、おめでとうございます。私も「第2部　適応的温温熱快適性」と「第3部　適応的行動」を編集し、7つの章を書きました。良かったら、知り合いの方々に「シェア」して下さい。<br>
+हामीले किताब प्रकाशित गर्यौ ! ५५ जना लेखकहरुलाई धेरै धेरै बधाई दिन चाहन्छु ! मैले पनि भाग २. समायोजनक तापीय आनन्दपन र भाग ३. समायोजनक व्यवहार को संपादन गरि, ७ अध्याय लेखेको छु ! मिल्छ भने, तपाईको साथीहरुलाई सिएर गरिदिनुहोला !<br>
+—-<br>
+Kubota T., Rijal H.B. &amp; Takaguchi H. (Eds.), Sustainable houses and living in the hot-humid climates of Asia, Springer, 2018.<br>
+<a href="https://doi.org/10.1007/978-981-10-8465-2" target="_blank" rel="noopener nofollow" data-ft='{"tn":"-U"}' data-lynx-mode="asynclazy">https://doi.org/10.1007/978-981-10-8465-2</a><br>
+<a href="https://link.springer.com/book/10.1007/978-981-10-8465-2" target="_blank" rel="noopener nofollow" data-ft='{"tn":"-U"}' data-lynx-mode="asynclazy">https://link.springer.com/book/10.1007/978-981-10-8465-2</a><br>
+<a href="https://www.springer.com/jp/book/9789811084645" target="_blank" rel="noopener nofollow" data-ft='{"tn":"-U"}' data-lynx-mode="asynclazy">https://www.springer.com/jp/book/9789811084645</a></p>
+<p>—-Abstract—<br>
+This book provides information on the latest research findings that are useful in the context of designing sustainable houses and living in rapidly growing Asian cities. The book is composed of seven parts, comprising a total of 50 chapters written by 55 authors from various countries, mainly in the Asian region. Part I introduces vernacular houses in different Asian countries such as Indonesia, Malaysia, India, Nepal, China, Thailand and Laos. Parts II and III then explore in depth indoor adaptive thermal comfort and occupants’ adaptive behavior, focusing especially on those in hot-humid climates. Part IV presents detailed survey results on household energy consumption in various tropical Asian cities, while Part V analyses the indoor thermal conditions in both traditional houses and modern houses in these countries. Several real-world sustainable housing practices in Asian cities are reviewed in the following part. The final part then discusses the vulnerability of expanding Asian cities to climate change and urban heat island.<br>
+Today, approximately 35-40% of global energy is consumed in Asia, and this percentage is expected to rise further. Energy consumption has increased, particularly in the residential sector, in line with the rapid rise of the middle class. The majority of growing Asian cities are located in hot and humid climate regions, and as such there is an urgent need for designers to provide healthy and comfortable indoor environments that do not consume non-renewable energy or resources excessively. This book is essential reading for anyone with an interest in sustainable house design in the growing cities of Asia.</p>
+<p>—-Chapters—<br>
+0. Preface (T. Kubota)<br>
+1. Introduction (T. Kubota)</p>
+<p>Part I Vernacular Architecture<br>
+2. Indonesia: Dutch Colonial Buildings (A.S. Widowo, M.N.F. Alfata, T. Kubota)<br>
+3. Malaysia: Malay House (D.H.C. Toe)<br>
+4. Malaysia: Longhouse of Sarawak (S. Hata, M.H. Wahab)<br>
+5. India: Bio-Climatism in Vernacular Architecture (M. Indraganti)<br>
+6. Nepal: Traditional Houses (H.B. Rijal)<br>
+7. China: Houses for Ethnic Minorities in Yunnan Province (T. Watanabe, D. Sumiyoshi)<br>
+8. Thailand: The Houses of a Khun Village in Chaing Mai (I. Shimizu)<br>
+9. Laos: Indigenous Houses of a Lue Village in Luang Prabang (I. Shimizu)</p>
+<p>Part II Adaptive Thermal Comfort<br>
+10. Principles of Adaptive Thermal Comfort (M.A. Humphreys, J.F. Nicol)<br>
+11. Thermal Comfort in Indonesia (T.H. Karyono)<br>
+12. Exergetic Aspect of Human Thermal Comfort and Adaptation (M. Shukuya)<br>
+13. Thermal Sensation and Comfort in Hot and Humid Climate of Indonesia (T. Uno, D. Oka, S. Hokoi, S.N.N. Ekasiwi, N.H.A. Majid)<br>
+14. Development of an Adaptive Thermal Comfort Equation for Naturally Ventilated Buildings in Hot and Humid Climates (D.H.C. Toe)<br>
+15. Comfort Temperature and Preferred Temperature in Taiwan (Ruey-Lung Hwang)<br>
+16. Thermal Comfort in Indian Apartments (M. Indraganti, K.D. Rao)<br>
+17. Comfort Temperature and Adaptive Model in Traditional Houses of Nepal (H.B. Rijal)<br>
+18. Comfort Temperature and Adaptive Model in Japanese Dwellings (H.B. Rijal)<br>
+19. Thermal Comfort Survey in Japan (T. Nakaya)<br>
+Box a. Thermal Comfort in Japanese and Indian Offices (M. Indraganti, R. Ooka, H.B. Rijal)</p>
+<p>Part III Adaptive Behaviour<br>
+20. Principles of Adaptive Behaviours (J.F. Nicol, M.A. Humphreys)<br>
+21. Behavioural Changes May Affect Changes in Comfort Temperature of Indonesian People (T.H. Karyono)<br>
+22. Window-Opening Behaviour in Hot and Humid Climates of Southeast Asia (H. Mori, T. Kubota, M.T. Arethusa)<br>
+23. Survey of Thermal Environment of Residences Using Air Conditioners in Surabaya, Indonesia (T. Uno, S. Hokoi, S.N.N. Ekasiwi)<br>
+24. Occupants’ Behaviour in Taiwan (Ruey-Lung Hwang)<br>
+25. Occupant Behavior in Indian Apartments (M. Indraganti)<br>
+26. Occupant Behaviour in the Various Climates of Nepal (H.B. Rijal)<br>
+27. Window Opening Behaviour in Japanese Dwellings (H.B. Rijal)<br>
+28. Occupants’ Climate-controlling Behavior in Japanese Residences (T. Nakaya)<br>
+Box a. Occupant Adaptation in Japanese and Indian offices (M. Indraganti, R. Ooka, H.B. Rijal)</p>
+<p>Part IV Energy Consumption<br>
+29. The Use of Energy Consumption Data (H. Takaguchi)<br>
+30. Overview of Energy Consumption in Hot-Humid Climates of Asia (K. Fukuyo)<br>
+31. Energy Consumption and Indoor Temperature in Cambodian Houses (H. Takaguchi)<br>
+32. Analysis of household energy consumption and CO2 emissions for residential buildings in Jakarta and Bandung; A study of Indonesia (U. Surahman, T. Kubota)<br>
+33. Firewood Consumption in Nepal (H.B. Rijal)<br>
+34. Thermal Environment and Energy Use of Houses in Bangkok, Thailand (W. Gao, S. Kritsanawonghong, P. Iamtrakul, C. Pratchayawutthirat)<br>
+35. Energy consumption of residential buildings in China (H. Yoshino)<br>
+36. Household energy consumption in slum areas: A case study of Tacloban City, Philippines (E.C. Oliva and T. Kubota)</p>
+<p>Part V Indoor Thermal Environment<br>
+37. Thermal Function of Internal Courtyards in Traditional Chinese Shophouses in Malaysia (M.A. Zakaria, T. Kubota, D.H.C. Toe)<br>
+38. Passive Cooling of the Traditional Houses of Nepal (H.B. Rijal)<br>
+39. Passive Cooling Strategies to Reduce Energy Consumption of Cooling in Hot and Humid Climate in Indonesia (T. Uno, S. Hokoi, S.N.N. Ekasiwi)<br>
+40. Indoor Thermal Environments in Apartments of Surabaya, Indonesia (T. Kubota, M.N.F. Alfata, M.T. Arethusa, T. Uno, I.G.N. Antaryama, S.N.N. Ekasiwi, A.M. Nugroho)<br>
+41. Indoor Thermal Environments from Vernacular to Modern Houses in Cambodia (H. Takaguchi)<br>
+42. Actual Condition of the Indoor Environment of Houses in Nine Chinese Cities (H. Yoshino)</p>
+<p>Part VI Sustainable Houses in Asian Cities<br>
+43. Energy-Saving Experimental Houses in Malaysia (T. Kubota, M.A. Zakaria, M.H. Ahmad, D.H.C. Toe)<br>
+44. S-PRH in Kitakyushu, Japan (Y. Nakajima)<br>
+45. Eco-House in Kyusyu, Japan (W. Gao, D. Novianto)<br>
+46. Sustainable Houses in Japan: An Overview (M. Nakamura)<br>
+Box a. An example in Thailand: Floating in the Sky School for Orphans (K. Watanabe, M. Tajima)</p>
+<p>Part VII Climate Change and Urbanization<br>
+47. Climate Vulnerability in Tropical Asia (T. Yamashita, H.S. Lee)<br>
+48. Urban Climate Challenges in Hanoi: Urban Heat Islands and Global Warming (A.R. Trihamdani, H.S. Lee, T. Kubota, S. Iizuka, T.T.T. Phuong)<br>
+49. Assessment of Future Urban Climate after Implementation of the City Master Plan in Vinh City, Vietnam (S. Iizuka, M. Miyata, K. Watanabe)<br>
+50. Urban Heat Island of Putrajaya City in Malaysia (D.R. Ossen, A. Qaid, H.B. Lamit)<br>
+—–<br>
+दीर्घकालिन घर निर्माणको लागि नेपालको परंपरागत घरको तापीय सुधार<br>
+Thermal Improvements of the Traditional Vernacular Houses in Nepal for the Sustainable Building Design<br>
+<a class="profileLink" href="https://www.facebook.com/H.B.Rijal/videos/2000196793554051/?fref=mentions">https://www.facebook.com/H.B.Rijal/videos/2000196793554051/</a><br>
+—–</p>
+</div>
+<div class="_3x-2" data-ft='{"tn":"H"}'>
+<div data-ft='{"tn":"H"}'>
+<div class="mtm">
+<div class="_2a2q _65sr">
+<div class="uiScaledImageContainer"><span class="tag-unavail">Photo unavailable</span></div>
+<div class="uiScaledImageContainer"><span class="tag-unavail">Photo unavailable</span></div>
+<div class="uiScaledImageContainer"><span class="tag-unavail">Photo unavailable</span></div>
+<div class="uiScaledImageContainer"><span class="tag-unavail">Photo unavailable</span></div>
+<div class="uiScaledImageContainer"><span class="tag-unavail">Photo unavailable</span></div>
+</div>
+</div>
+</div>
+</div>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--navy);">Nepalese Engineers Association, Japan (NEAJ)</strong><br>
+        Japan Secretariat &bull; <a href="mailto:neaj.office@gmail.com">neaj.office@gmail.com</a> &bull; <a href="https://www.facebook.com/neajapan/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-links">
+        <a href="../../about.html">About</a>
+        <a href="../../committee.html">Committees</a>
+        <a href="../../symposiums.html">Symposiums</a>
+        <a href="../../downloads.html">Downloads</a>
+        <a href="../../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function() {
+      var isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.querySelector('span').textContent = isOpen ? 'Close' : 'Menu';
+    });
+  }
+  document.querySelectorAll('.nav-group > .nav-item').forEach(function(trigger) {
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      var parent = trigger.parentElement;
+      var wasOpen = parent.classList.contains('open');
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+      if (!wasOpen) { parent.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-group')) {
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+    }
+  });
+  var pills = document.querySelectorAll('[data-yr-filter]');
+  var tlSearch = document.getElementById('tlSearch');
+  var tlItems = document.querySelectorAll('.ledger-row');
+  var tlStatus = document.getElementById('tlStatus');
+  var activeBucket = 'recent';
+  function applyTlFilter() {
+    var q = tlSearch ? tlSearch.value.trim().toLowerCase() : '';
+    var shown = 0;
+    tlItems.forEach(function(el) {
+      var bucket = el.getAttribute('data-bucket') || '';
+      var text = el.textContent.toLowerCase();
+      var matchBucket = (activeBucket === 'all') || (bucket === activeBucket) || (q.length > 0 && activeBucket === 'recent');
+      var matchText = !q || text.indexOf(q) !== -1;
+      var vis = (matchBucket && matchText);
+      el.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    if (tlStatus) tlStatus.textContent = 'Showing ' + shown + ' of ' + tlItems.length + ' announcements';
+  }
+  if (pills.length) {
+    pills.forEach(function(p) {
+      p.addEventListener('click', function() {
+        pills.forEach(function(x) { x.classList.remove('active'); });
+        p.classList.add('active');
+        activeBucket = p.getAttribute('data-yr-filter');
+        applyTlFilter();
+      });
+    });
+    applyTlFilter();
+  }
+  if (tlSearch) tlSearch.addEventListener('input', applyTlFilter);
+  var pageSearch = document.getElementById('pageSearch');
+  var searchStatus = document.getElementById('searchStatus');
+  if (pageSearch) {
+    var searchable = document.querySelectorAll('.searchable-item');
+    pageSearch.addEventListener('input', function() {
+      var q = pageSearch.value.trim().toLowerCase();
+      var shown = 0;
+      searchable.forEach(function(el) {
+        var vis = (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+        el.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      if (searchStatus) searchStatus.textContent = q ? ('Showing ' + shown + ' matching record(s)') : '';
+    });
+  }
+});
+</script>
+</body>
+</html>

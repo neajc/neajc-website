@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Directory — Nepalese Engineers Association, Japan (NEAJ)</title>
+  <link rel="icon" href="assets/neaj-logo.jpg">
+  <style>
+:root {
+  --navy: #0f2942;
+  --navy-light: #1e3a5f;
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --link: #1d4ed8;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: inline-flex; align-items: center; text-decoration: none !important; flex-shrink: 0; }
+.brand-logo { width: 66px; height: 66px; object-fit: contain; display: block; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--subtle); }
+.site-nav { display: flex; align-items: center; justify-content: flex-end; flex: 1; gap: 14px; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.nav-group { position: relative; }
+.nav-item {
+  color: var(--ink);
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover, .nav-group:hover .nav-item, .nav-group.open .nav-item { background: var(--subtle); color: var(--navy); }
+.nav-item.active { color: var(--navy); font-weight: 600; background: #eef2ff; }
+.caret { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+.nav-group:hover .caret, .nav-group.open .caret { transform: rotate(180deg); color: var(--navy); }
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  z-index: 250;
+  padding: 6px;
+}
+.nav-group:hover .dropdown, .nav-group.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none !important;
+  border-radius: 5px;
+  transition: background 0.12s, color 0.12s;
+}
+.dropdown a:hover { background: var(--subtle); color: var(--navy); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(185, 28, 28, 0.25);
+  transition: background 0.15s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.container { max-width: 1180px; margin: 28px auto 64px auto; padding: 0 24px; }
+.page-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+h1 { margin: 0 0 20px 0; font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; line-height: 1.25; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.32rem; font-weight: 700; color: var(--navy); letter-spacing: -0.015em; margin: 2.1em 0 0.8em 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin: 1.4em 0 0.5em 0; }
+p { margin: 0 0 1em 0; color: var(--text); }
+ul, ol { margin: 0 0 1.2em 0; padding-left: 1.45em; color: var(--text); }
+li { margin-bottom: 0.45em; }
+main a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; font-weight: 600; }
+main a:hover { color: var(--accent); }
+main a.btn { text-decoration: none !important; }
+hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
+.lead-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.lead-copy h1 { border-bottom: none; padding-bottom: 0; margin-bottom: 10px; font-size: 1.95rem; color: var(--navy); }
+.lead-meta { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; margin-bottom: 16px; }
+.lead-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.featured-panel { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 22px 24px; }
+.featured-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+.featured-panel h2 { font-size: 1.1rem; border: none; padding: 0; margin: 0 0 8px 0; color: var(--ink); }
+.featured-panel p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+.featured-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #ffffff !important; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1px solid var(--navy); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { background: var(--navy-light); border-color: var(--navy-light); }
+.btn-accent { background: var(--accent); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--navy) !important; border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--subtle); border-color: var(--navy); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 16px 0 20px 0; }
+.search-input { flex: 1 1 260px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 14px; font-family: var(--sans); background: var(--surface); color: var(--ink); }
+.search-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1); }
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; }
+.pill:hover { background: #e2e8f0; color: var(--ink); }
+.pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.filter-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.ledger { border-top: 1px solid var(--border); }
+.ledger-row { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 8px; border-bottom: 1px solid var(--border); align-items: baseline; transition: background 0.12s; }
+.ledger-row:hover { background: var(--subtle); }
+.ledger-date { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-row.recent .ledger-date { color: var(--navy); }
+.ledger-body { font-size: 14.5px; color: var(--ink); min-width: 0; word-wrap: break-word; }
+.ledger-body div, .ledger-body p { margin: 4px 0; color: var(--text); }
+.ledger-body strong { color: var(--ink); }
+.member-list-cols { column-count: 3; column-gap: 28px; padding-left: 22px; margin: 18px 0; }
+.member-list-cols li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 8px; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 16px 0 24px 0; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { background: var(--subtle); color: var(--navy); font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--border-strong); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+.callout { background: var(--subtle); border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px 20px; margin: 16px 0 22px 0; font-size: 14.5px; color: var(--text); }
+.note-muted { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 14px; }
+.tag-file { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #eef2f6; color: var(--navy); text-transform: uppercase; }
+.tag-unavail { display: inline-block; font-size: 12px; color: var(--muted); background: var(--subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
+details.msg-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; margin: 12px 0 22px 0; }
+details.msg-box summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 14.5px; outline: none; }
+details.msg-box[open] summary { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13.5px; padding: 28px 24px; }
+.footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-inner a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.footer-inner a:hover { color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.footer-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.footer-links a:hover { color: var(--navy); text-decoration: underline; }
+@media (max-width: 980px) { .lead-grid { grid-template-columns: 1fr; } .member-list-cols { column-count: 2; } }
+@media (max-width: 880px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 16px; }
+  .brand-logo { width: 52px; height: 52px; }
+  .nav-toggle { display: inline-flex; }
+  .site-nav { display: none; width: 100%; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; gap: 8px; }
+  .site-nav.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .nav-item { width: 100%; justify-content: space-between; padding: 10px 12px; }
+  .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; border-left: 2px solid var(--border-strong); border-radius: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; display: none; }
+  .nav-group.open .dropdown { display: block; }
+  .nav-cta { width: 100%; margin-top: 4px; }
+  .container { padding: 0 14px; margin: 18px auto 40px auto; }
+  .page-sheet { padding: 24px 18px; }
+  h1 { font-size: 1.48rem; }
+  .ledger-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 4px; }
+}
+@media (max-width: 560px) { .member-list-cols { column-count: 1; } }
+</style>
+
+  <!-- NEAJ Technical SEO Start -->
+  <meta name="description" content="Members — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <link rel="canonical" href="https://neajc.org/members.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:title" content="Members Directory — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta property="og:description" content="Members — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <meta property="og:url" content="https://neajc.org/members.html">
+  <meta property="og:image" content="https://neajc.org/assets/neaj-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Members Directory — Nepalese Engineers Association, Japan (NEAJ)">
+  <meta name="twitter:description" content="Members — Nepalese Engineers Association, Japan (NEAJ) official resource and archive.">
+  <meta name="twitter:image" content="https://neajc.org/assets/neaj-logo.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nepalese Engineers Association, Japan",
+  "alternateName": "NEAJ",
+  "url": "https://neajc.org/",
+  "logo": "https://neajc.org/assets/neaj-logo.jpg",
+  "email": "neaj.office@gmail.com",
+  "sameAs": [
+    "https://www.facebook.com/NEAJ.Japan/"
+  ]
+}
+</script>
+  <!-- NEAJ Technical SEO End -->
+  <meta name="robots" content="index, follow">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" title="Nepalese Engineers Association, Japan (NEAJ)">
+        <img class="brand-logo" src="assets/neaj-logo.jpg" alt="Nepalese Engineers Association, Japan (NEAJ) logo">
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-links">
+          <a href="index.html" class="nav-item ">Home</a><a href="about.html" class="nav-item ">About</a><a href="committee.html" class="nav-item ">Executive Committee</a><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item active">Members & Research <span class="caret">&#9662;</span></a><div class="dropdown"><a href="members.html">Members Directory</a><a href="research.html">Research Database</a></div></div><div class="nav-group"><a href="javascript:void(0);" role="button" class="nav-item ">Symposiums & Events <span class="caret">&#9662;</span></a><div class="dropdown"><a href="symposiums.html">Annual Symposiums & Webinars</a><a href="nea-day.html">NEA Day Celebrations</a><a href="newsletters.html">Publications & Newsletters</a></div></div><a href="downloads.html" class="nav-item ">Downloads</a><a href="contact.html" class="nav-item ">Contact</a>
+        </div>
+        <a class="nav-cta" href="membership.html">Join NEAJ</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main class="page-sheet">
+<h1>NEAJ Members Directory</h1>
+
+<p><input type="search" id="pageSearch" class="search-input" aria-label="Search members" placeholder="Filter by member name, NEA ID, university, or organization..."></p>
+
+<ol>
+  <li>Er. Aavash Ghimire</li>
+  <li>Er. Abiral Pritam Bhandari</li>
+  <li>Dr. Achyut Sapkota</li>
+  <li>Er. Anu Aryal</li>
+  <li>Er. Arun Yadav</li>
+  <li>Dr. Badri Bhakta Shrestha</li>
+  <li>Dr. Bhoj Raj Pantha</li>
+  <li>Er. Bhuban krishana Ghimire</li>
+  <li>Er. Bhupi Govinda Shrestha</li>
+  <li>Dr. Bhuwneshwar Prasad Sah</li>
+  <li>Dr. Bibas Guragai</li>
+  <li>Er. Binod Bhattarai</li>
+  <li>Er. Binod Kumar Shrestha</li>
+  <li>Er. Chudamani Subedi</li>
+  <li>Er. Deepak Gautam</li>
+  <li>Er. Dhurba Raj Dhakal</li>
+  <li>Dr. Hom Bahadur Rijal</li>
+  <li>Er. Janak Kharel</li>
+  <li>Er. Jeena Munankarmi</li>
+  <li>Dr. Jenisha Singh</li>
+  <li>Dr. Kabir Shakya</li>
+  <li>Er. Kalpana Rajbanshi</li>
+  <li>Er. Kamal Prasad Regmi</li>
+  <li>Er. Kishor Timsina</li>
+  <li>Dr. Lata Shakya</li>
+  <li>Er. Madan Shrestha</li>
+  <li>Er. Mahesh Yadav</li>
+  <li>Er. Nabaraj Shrestha</li>
+  <li>Er. Narendra Dongol</li>
+  <li>Er. Naresh Subedi</li>
+  <li>Dr. Netra Prakash Bhandary</li>
+  <li>Er. Niraj Malla</li>
+  <li>Er. Nirmal Raj Joshi</li>
+  <li>Dr. Phatta Bahadur Thapa</li>
+  <li>Er. Pradeep Adhikari</li>
+  <li>Ar Pragati Baniya</li>
+  <li>Er. Prasanna Kaji Tamrakar</li>
+  <li>Er. Prerana Tuladhar</li>
+  <li>Er. Priya Shrestha</li>
+  <li>Dr. Priza Kayestha</li>
+  <li>Dr. Rajali Maharjan</li>
+  <li>Er. Ram Chand Thakuri</li>
+  <li>Dr. Ramesh Pokharel</li>
+  <li>Er. Ramesh Chand</li>
+  <li>Er. Rejina Joshi</li>
+  <li>Er. Rishab Poudel</li>
+  <li>Dr. Rocky Talchabhadel</li>
+  <li>Er. Sailendra Humagain</li>
+  <li>Dr. Sailesh Shrestha</li>
+  <li>Er. Sandhya Nepal</li>
+  <li>Dr. Satish Bhagat</li>
+  <li>Er. Shirish Hachhethu</li>
+  <li>Dr. Shital Babu Acharya</li>
+  <li>Dr. Sudarshan Bhandari</li>
+  <li>Dr. Sujeet Pradhan</li>
+  <li>Er. Sumin Chalise</li>
+  <li>Dr. Suraj Pradhan</li>
+  <li>Er. Ujjwal Kumar Rupakheti</li>
+  <li>Er. Umesh Pathak</li>
+  <li>Er. Umesh Kumar Shrestha</li>
+  <li>Dr. Ved Prasad Kafle</li>
+  <li>Er. Yubaraj Khatri</li>
+</ol>
+
+<h3><strong>Invited</strong> Members</h3>
+
+<ol>
+  <li>Hari Krishna Luitel</li>
+  <li>Mishan Shrestha</li>
+  <li>Santosh Pokharel</li>
+</ol>
+
+<h6 class="wp-block-heading"><em>*The members reflected on the list are those who have updated their information as well as paid their membership fees. </em></h6>
+
+<h4><a href="members.html"><strong>Members by Clusters</strong></a></h4>
+
+<p><strong>Downloadable Spreadsheet:</strong> <a href="docs/governance/List_of_NEAJ-Members-2015-upadated-31-March-2015.xlsx">List of NEAJ Members (Updated 31 March 2015 — Excel .xlsx)</a></p>
+
+<hr>
+
+<h2>Historical NEA-JC Member List (as of January 15, 2010)</h2>
+
+<p><strong>Nepal Engineers' Association - Japan Chapter (NEA-JC) Member List</strong></p>
+
+<p>This page provides a list of current members of the Nepal Engineers' Association - Japan Chapter (NEA-JC).</p>
+
+<p>If you are also a member of the Nepal Engineers' Association (NEA) and currently residing in Japan, please contact the <a href="membership.html">membership management committee</a> of NEA-JC to include you in the members list.</p>
+
+<p>If you are a Nepalese engineer with no NEA membership, but currently residing in Japan, please contact the <a href="membership.html">membership management committee</a> of NEA-JC to get a new general membership. The process is very simple and short.</p>
+
+<table>
+<thead><tr><th>Member List (as of January 15, 2010)</th></tr></thead>
+<tbody>
+<tr><td></td></tr>
+<tr><td>S.N.</td><td>Salutation</td><td>First & Middle Name</td><td>Family Name</td><td>NEA-ID</td><td>Category</td><td>Affiliation</td></tr>
+<tr><td>1</td><td>Dr.</td><td>Akhilesh Kumar</td><td>Karna</td><td>2716</td><td>Life</td><td>Nippon Koei Company Limited</td></tr>
+<tr><td>2</td><td>Dr.</td><td>Aman</td><td>Shakya</td><td>9055</td><td>General</td><td>National Institute of Informatics</td></tr>
+<tr><td>3</td><td>Er.</td><td>Anu</td><td>Sharma</td><td>8643</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>4</td><td>Er.</td><td>Arjun Prasad</td><td>Paudel</td><td>6679</td><td>General</td><td>HITACHI</td></tr>
+<tr><td>5</td><td>Dr.</td><td>Badri Bhakta</td><td>Shrestha</td><td>5928</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>6</td><td>Dr.</td><td>Basanta Kumar</td><td>Gautam</td><td>3745</td><td>Life</td><td>Private Limited STEM</td></tr>
+<tr><td>7</td><td>Dr.</td><td>Bhoj Raj</td><td>Pantha</td><td>5934</td><td>Life</td><td>KEI, Ginza, Tokyo</td></tr>
+<tr><td>8</td><td>Dr.</td><td>Bidur</td><td>Ghimire</td><td>4739</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>9</td><td>Er.</td><td>Bigyan</td><td>Upadhayay</td><td>10595</td><td>General</td><td>Ehime University</td></tr>
+<tr><td>10</td><td>Er.</td><td>Bijay</td><td>Giri</td><td>5498</td><td>Life</td><td>Hokkaido University</td></tr>
+<tr><td>11</td><td>Dr.</td><td>Binaya Kumar</td><td>Mishra</td><td>4366</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>12</td><td>Dr.</td><td>Chaitanya Raj</td><td>Adhikari</td><td>4850</td><td>Life</td><td>National Institute for Advanced Industrial Science and  Technology (AIST), Tsukuba,Japan</td></tr>
+<tr><td>13</td><td>Er.</td><td>Deepak</td><td>Chhetry</td><td>6928</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>14</td><td>Er.</td><td>Deepak Raj</td><td>Bhat</td><td>9239</td><td>General</td><td>Ehime University</td></tr>
+<tr><td>15</td><td>Er.</td><td>Deependra Kumar</td><td>Jha</td><td>6927</td><td>General</td><td>Hiroshima University</td></tr>
+<tr><td>16</td><td>Er.</td><td>Dhruba</td><td>Panthi</td><td>8876</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>17</td><td>Er.</td><td>Dhundi Raj</td><td>Pathak</td><td>5972</td><td>General</td><td>Osaka Sangyo University</td></tr>
+<tr><td>18</td><td>Dr.</td><td>Dinesh</td><td>Manandhar</td><td>2233</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>19</td><td>Er.</td><td>Hari Bahadur</td><td>Pahari</td><td>10596</td><td>General</td><td>Fuji Electric E & C Co. Ltd.</td></tr>
+<tr><td>20</td><td>Dr.</td><td>Hari Ram</td><td>Parajuli</td><td>4666</td><td>Life</td><td>Ritsumeikan  University, Kyoto, Japan</td></tr>
+<tr><td>21</td><td>Er.</td><td>Humakanta</td><td>Mishra</td><td>4377</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>22</td><td>Dr.</td><td>Jhabindra Prasad</td><td>Ghimire</td><td>4437</td><td>Life</td><td>Commonwealth Engineers Co. Ltd. Tokyo</td></tr>
+<tr><td>23</td><td>Er.</td><td>Juni</td><td>Shrestha</td><td>8682</td><td>General</td><td>-</td></tr>
+<tr><td>24</td><td>Er.</td><td>Kabir</td><td>Shakya</td><td>9241</td><td>General</td><td>Tokyo Institute of Technology</td></tr>
+<tr><td>25</td><td>Er.</td><td>Kiran Prasad</td><td>Acharya</td><td>10594</td><td>General</td><td>Ehime University</td></tr>
+<tr><td>26</td><td>Er.</td><td>Kshitij Charan</td><td>Shrestha</td><td>7655</td><td>General</td><td>Kyoto University</td></tr>
+<tr><td>27</td><td>Er.</td><td>Laxmi Prasad</td><td>Suwal</td><td>8841</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>28</td><td>Er.</td><td>Madhusudan</td><td>Kayastha</td><td>7482</td><td>General</td><td>Chubu University</td></tr>
+<tr><td>29</td><td>Er.</td><td>Maheswor</td><td>Shrestha</td><td>6462</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>30</td><td>Er.</td><td>Mahindra Bdr.</td><td>Baniya</td><td>5734</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>31</td><td>Er.</td><td>Mandira (Singh)</td><td>Shrestha</td><td>2343</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>32</td><td>Er.</td><td>Manita</td><td>Timilsina</td><td>8383</td><td>General</td><td>Ehime University</td></tr>
+<tr><td>33</td><td>Er.</td><td>Mukta</td><td>Sapkota</td><td>9029</td><td>General</td><td>Kyoto University</td></tr>
+<tr><td>34</td><td>Dr.</td><td>Netra Prakash</td><td>Bhandary</td><td>2120</td><td>Life</td><td>Ehime University</td></tr>
+<tr><td>35</td><td>Er.</td><td>Netra Prasad</td><td>Gyawali</td><td>7612</td><td>General</td><td>Kyoto University</td></tr>
+<tr><td>36</td><td>Er.</td><td>Pallav</td><td>Koirala</td><td>7502</td><td>General</td><td>Yamaguchi University</td></tr>
+<tr><td>37</td><td>Dr.</td><td>Phatta Bahadur</td><td>Thapa</td><td>1647</td><td>Life</td><td>Tokyo Engineering Consultants Co., Ltd.</td></tr>
+<tr><td>38</td><td>Er.</td><td>Pralhad</td><td>Uprety</td><td>6347</td><td>General</td><td>Chiba University</td></tr>
+<tr><td>39</td><td>Dr.</td><td>Rabindra Raj</td><td>Giri</td><td>2664</td><td>General</td><td>Osaka Sangyo University</td></tr>
+<tr><td>40</td><td>Er.</td><td>Rajani Kumari</td><td>Mahato</td><td>5259</td><td>General</td><td>-</td></tr>
+<tr><td>41</td><td>Dr.</td><td>Rajendra</td><td>Niraula</td><td>3118</td><td>Life</td><td>Kochi University of Technology</td></tr>
+<tr><td>42</td><td>Er.</td><td>Rajendra</td><td>Soti</td><td>8025</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>43</td><td>Er.</td><td>Rajesh</td><td>Sapkota</td><td>2976</td><td>General</td><td>HITACHI</td></tr>
+<tr><td>44</td><td>Er.</td><td>Ram Krishna</td><td>Regmi</td><td>5469</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>45</td><td>Er.</td><td>Ram Prasad</td><td>Dhungana</td><td>9187</td><td>General</td><td>Kyushu University</td></tr>
+<tr><td>46</td><td>Er.</td><td>Ramesh</td><td>Neupane</td><td>5372</td><td>Life</td><td>Saitama University</td></tr>
+<tr><td>47</td><td>Er.</td><td>Ramesh Kumar</td><td>Bhandari</td><td>4151</td><td>General</td><td>Shinshu University</td></tr>
+<tr><td>48</td><td>Dr.</td><td>Ripendra</td><td>Awal</td><td>4623</td><td>Life</td><td>Kyoto University</td></tr>
+<tr><td>49</td><td>Er.</td><td>Rishab</td><td>Paudel</td><td>7484</td><td>General</td><td>Gifu University</td></tr>
+<tr><td>50</td><td>Er.</td><td>Rojee</td><td>Pradhananga</td><td>6491</td><td>General</td><td>Kyoto University</td></tr>
+<tr><td>51</td><td>Er.</td><td>Roshan Bhakta</td><td>Bhandari</td><td>5414</td><td>General</td><td>Kyoto University</td></tr>
+<tr><td>52</td><td>Er.</td><td>Sanat</td><td>Wagle</td><td>6560</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>53</td><td>Er.</td><td>Sanjeeb P.</td><td>Pandey</td><td>8557</td><td>General</td><td>Osaka Sangyo University</td></tr>
+<tr><td>54</td><td>Er.</td><td>Santa Man</td><td>Shrestha</td><td>4808</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>55</td><td>Er.</td><td>Shanker</td><td>Dhakal</td><td>7735</td><td>General</td><td>Ehime University</td></tr>
+<tr><td>56</td><td>Er.</td><td>Shaphal</td><td>Subedi</td><td>6815</td><td>General</td><td>Saitama University</td></tr>
+<tr><td>57</td><td>Dr.</td><td>Shobhakar</td><td>Dhakal</td><td>2330</td><td>Life</td><td>National  Institute for Environmental Studies, Tsukuba</td></tr>
+<tr><td>58</td><td>Er.</td><td>Shobhan Singh</td><td>Khadka</td><td>6825</td><td>General</td><td>Tokyo Institute of Science and Technology</td></tr>
+<tr><td>59</td><td>Dr.</td><td>Sudip</td><td>Adhikari</td><td>7483</td><td>General</td><td>Chubu University</td></tr>
+<tr><td>60</td><td>Dr.</td><td>Sunil Kumar</td><td>Karn</td><td>1870</td><td>LIfe</td><td>Tokyo Engineering Consultants Co., Ltd.</td></tr>
+<tr><td>61</td><td>Dr.</td><td>Surendra Bahadur</td><td>Tamrakar</td><td>3287</td><td>Life</td><td>Hokkaido University</td></tr>
+<tr><td>62</td><td>Dr.</td><td>Surya Raj</td><td>Acharya</td><td>1392</td><td>Life</td><td>Institute for Transport Policy Studies (ITPS)</td></tr>
+<tr><td>63</td><td>Dr.</td><td>Tara Nidhi</td><td>Lohani</td><td>1747</td><td>Life</td><td>GeoResearch Institute, Kobe</td></tr>
+<tr><td>64</td><td>Er.</td><td>Tilak</td><td>Pokharel</td><td>9397</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>65</td><td>Er.</td><td>Ugendra</td><td>Regmi</td><td>6218</td><td>General</td><td>Chubu University</td></tr>
+<tr><td>66</td><td>Dr.</td><td>Ved Prasad</td><td>Kafle</td><td>7481</td><td>General</td><td>National Institute of Information and Communications Technology</td></tr>
+<tr><td>67</td><td>Er.</td><td>Vishnu Prasad</td><td>Pandey</td><td>6490</td><td>General</td><td>University of Yamanashi</td></tr>
+<tr><td>68</td><td>Er.</td><td>Yadu Nath</td><td>Pokhrel</td><td>8507</td><td>General</td><td>The University of Tokyo</td></tr>
+<tr><td>69</td><td>Er.</td><td>Youb Raj</td><td>Paudyal</td><td>4017</td><td>Life</td><td>Ehime University</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+</main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--navy);">Nepalese Engineers Association, Japan (NEAJ)</strong><br>
+        Japan Secretariat &bull; <a href="mailto:neaj.office@gmail.com">neaj.office@gmail.com</a> &bull; <a href="https://www.facebook.com/neajapan/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="committee.html">Committees</a>
+        <a href="symposiums.html">Symposiums</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (btn && nav) {
+    btn.addEventListener('click', function() {
+      var isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.querySelector('span').textContent = isOpen ? 'Close' : 'Menu';
+    });
+  }
+  document.querySelectorAll('.nav-group > .nav-item').forEach(function(trigger) {
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      var parent = trigger.parentElement;
+      var wasOpen = parent.classList.contains('open');
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+      if (!wasOpen) { parent.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-group')) {
+      document.querySelectorAll('.nav-group.open').forEach(function(g) { g.classList.remove('open'); });
+    }
+  });
+  var pills = document.querySelectorAll('[data-yr-filter]');
+  var tlSearch = document.getElementById('tlSearch');
+  var tlItems = document.querySelectorAll('.ledger-row');
+  var tlStatus = document.getElementById('tlStatus');
+  var activeBucket = 'recent';
+  function applyTlFilter() {
+    var q = tlSearch ? tlSearch.value.trim().toLowerCase() : '';
+    var shown = 0;
+    tlItems.forEach(function(el) {
+      var bucket = el.getAttribute('data-bucket') || '';
+      var text = el.textContent.toLowerCase();
+      var matchBucket = (activeBucket === 'all') || (bucket === activeBucket) || (q.length > 0 && activeBucket === 'recent');
+      var matchText = !q || text.indexOf(q) !== -1;
+      var vis = (matchBucket && matchText);
+      el.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    if (tlStatus) tlStatus.textContent = 'Showing ' + shown + ' of ' + tlItems.length + ' announcements';
+  }
+  if (pills.length) {
+    pills.forEach(function(p) {
+      p.addEventListener('click', function() {
+        pills.forEach(function(x) { x.classList.remove('active'); });
+        p.classList.add('active');
+        activeBucket = p.getAttribute('data-yr-filter');
+        applyTlFilter();
+      });
+    });
+    applyTlFilter();
+  }
+  if (tlSearch) tlSearch.addEventListener('input', applyTlFilter);
+  var pageSearch = document.getElementById('pageSearch');
+  var searchStatus = document.getElementById('searchStatus');
+  if (pageSearch) {
+    var searchable = document.querySelectorAll('.searchable-item');
+    pageSearch.addEventListener('input', function() {
+      var q = pageSearch.value.trim().toLowerCase();
+      var shown = 0;
+      searchable.forEach(function(el) {
+        var vis = (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+        el.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      });
+      if (searchStatus) searchStatus.textContent = q ? ('Showing ' + shown + ' matching record(s)') : '';
+    });
+  }
+});
+</script>
+</body>
+</html>

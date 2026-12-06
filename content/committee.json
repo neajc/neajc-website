@@ -1,0 +1,67 @@
+{
+  "priorities": [
+    {
+      "title": "Community Reconnection & Networking",
+      "description": "Hosting regional and topic-focused meetups to bring together Nepalese engineers, researchers, architects, and students across Japan."
+    },
+    {
+      "title": "Mentorship for Students & Early-Career Engineers",
+      "description": "Creating structured guidance and peer exchange between experienced professionals and emerging engineers."
+    },
+    {
+      "title": "Cross-Disciplinary Knowledge Sharing",
+      "description": "Organizing technical talks, workshops, and symposiums across engineering and applied science fields."
+    },
+    {
+      "title": "Engagement with Japanese Engineering Circles",
+      "description": "Strengthening professional ties and collaborative exchange within Japan's engineering ecosystem, while supporting sustainable development initiatives connected with Nepal."
+    }
+  ],
+  "members": [
+    {
+      "id": "member-ujjwal",
+      "name": "Ujjwal Mishra",
+      "role": "President",
+      "photo": "media/Ujjwal.jpg",
+      "linkedin": "https://www.linkedin.com/in/ujmishra/",
+      "summary": "Founder and CEO of Nihon Code Inc. and creator of JapaneseResume.com in Tokyo, bringing a Tokyo Institute of Technology engineering background and prior COO leadership at Tokyo Techies.",
+      "bio": "Founder and CEO of Nihon Code Inc. and creator of JapaneseResume.com in Tokyo, focused on building practical software tools and IT consulting that help professionals and businesses navigate the Japanese market.\n\nA Tokyo Institute of Technology graduate (B.E. in Mechanical and Intelligent Systems Engineering, 2014–2018), Ujjwal previously served as Chief Operating Officer at Tokyo Techies (2021–2026), helping scale team headcount and revenue, guide client software delivery, and launch products including Kotae and Klever Suite after earlier roles in factory automation and industrial research in Japan."
+    },
+    {
+      "id": "member-binod",
+      "name": "Binod Kumar Shrestha",
+      "role": "General Secretary",
+      "photo": "media/Binod.jpg",
+      "linkedin": "https://www.linkedin.com/in/binod-kumar-shrestha-26a29aaa/",
+      "summary": "Chief Structural Engineer at Penta-Ocean Construction Co., Ltd. in Tokyo, holding a Ph.D. in Structural Dynamics and Earthquake Engineering from Tokyo Institute of Technology.",
+      "bio": "Chief Structural Engineer (主任) in the Architecture Division at Penta-Ocean Construction Co., Ltd. in Tokyo, working on structural design and seismic resilience across domestic and international projects.\n\nTrained in structural dynamics and earthquake engineering at Tokyo Institute of Technology (Ph.D., 2018–2022; M.Eng., 2016–2018) following a B.E. in Civil Engineering from Tribhuvan University's Institute of Engineering in Nepal (2011–2015), Binod has authored peer-reviewed journal and conference papers on earthquake engineering and previously worked with NSET in Nepal."
+    },
+    {
+      "id": "member-nikesh",
+      "name": "Nikesh Maharjan",
+      "role": "Treasurer",
+      "photo": "media/Nikesh.jpg",
+      "linkedin": "https://www.linkedin.com/in/nikesh-maharjan-3b728b78/",
+      "summary": "Chief Engineer at Commonwealth Engineers Co., Ltd. in Yokohama, with a Master's in Civil and Environmental Engineering from Saitama University and international structural engineering experience.",
+      "bio": "Chief Engineer at Commonwealth Engineers Co., Ltd. in Yokohama, leading structural design teams and engineering coordination across major international energy, chemical, and processing plant projects.\n\nHolding a Master's degree in Civil and Environmental Engineering (Structural Mechanics and Dynamics) from Saitama University (2017–2019, ADB-JSP scholar) and a B.E. in Civil Engineering from Kathmandu Engineering College (2008–2011), Nikesh brings structural analysis and design experience from Japan and abroad alongside post-2015 earthquake school reconstruction and civil construction work in Nepal."
+    },
+    {
+      "id": "member-kalpana",
+      "name": "Kalpana Rajbanshi",
+      "role": "Executive Committee Member",
+      "photo": "media/Kalpana.jpg",
+      "linkedin": "https://www.linkedin.com/in/kalpana-rajbanshi-622ab2250/",
+      "summary": "Mechanical Engineer at Takasago Thermal Engineering Co., Ltd. in Tokyo, specializing in building equipment and HVAC design with a B.E. from Tribhuvan University (IOE, Purwanchal Campus).",
+      "bio": "Mechanical Engineer at Takasago Thermal Engineering Co., Ltd. in Tokyo, working on building equipment design covering HVAC, ventilation, plumbing, sanitary, and fire-fighting systems.\n\nA graduate of Tribhuvan University, IOE, Purwanchal Campus (B.E. in Mechanical Engineering, 2013–2017), Kalpana works with CADWe'll Tfas, Revit, and AutoCAD in Japan and previously gained industrial plant design experience at Cosmo Engineering Co., Ltd. in Tokyo as well as engineering drafting experience in Nepal."
+    },
+    {
+      "id": "member-arun",
+      "name": "Arun Yadav",
+      "role": "Executive Committee Member",
+      "photo": "media/Arun.jpg",
+      "linkedin": "https://www.linkedin.com/in/arun-yadav-582927116/",
+      "summary": "Project Control Engineer at Shin Nippon Air Technologies Co., Ltd. in Tokyo with Data Center Operations experience and a Mechanical Engineering degree from Tribhuvan University.",
+      "bio": "Project Control Engineer at Shin Nippon Air Technologies Co., Ltd. in Tokyo, handling on-site construction management, district heating and cooling systems, piping and ducting engineering, safety and quality oversight, and commissioning alongside Data Center Operations experience.\n\nA graduate of Tribhuvan University, IOE, Purwanchal Campus (Bachelor in Mechanical Engineering, 2012–2016), Arun has built project and site engineering experience across Shin Nippon Air Technologies, Toyo Construction Co., Ltd., and Kinden Corporation in Japan and overseas."
+    }
+  ]
+}
