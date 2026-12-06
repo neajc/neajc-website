@@ -267,11 +267,13 @@ if os.path.exists(os.path.join(ROOT, "templates/index.html")) and os.path.exists
             tpl, count=1, flags=re.S | re.I
         )
     if h.get("about_body"):
-        tpl = re.sub(
-            r'(<h2[^>]*>\s*About NEAJ\s*</h2>).*?(<a\b[^>]*>.*?Join NEAJ.*?</a>)',
-            lambda m: m.group(1) + "\n" + md_to_html(h["about_body"]) + "\n" + m.group(2),
-            tpl, count=1, flags=re.S | re.I
-        )
+        def repl_about(m):
+            attrs = m.group(1) or ""
+            body_html = md_to_html(h["about_body"])
+            if attrs:
+                body_html = re.sub(r'<p>', f'<p{attrs}>', body_html)
+            return body_html
+        tpl = re.sub(r'<!-- CMS:ABOUT_BODY(?:\|([^>]*))? -->', repl_about, tpl, count=1)
     ann_file = os.path.join(ROOT, "content/announcements.json")
     if os.path.exists(ann_file):
         anns = json.loads(read_text("content/announcements.json")).get("items", [])
